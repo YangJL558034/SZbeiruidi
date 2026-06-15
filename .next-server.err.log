@@ -1,0 +1,3448 @@
+⚠ Blocked cross-origin request to Next.js dev resource /_next/webpack-hmr from "127.0.0.1".
+Cross-origin access to Next.js dev resources is blocked by default for safety.
+
+To allow this host in development, add it to "allowedDevOrigins" in next.config.js and restart the dev server:
+
+// next.config.js
+module.exports = {
+  allowedDevOrigins: ['127.0.0.1'],
+}
+
+Read more: https://nextjs.org/docs/app/api-reference/config/next-config-js/allowedDevOrigins
+[browser] Uncaught Error: Hydration failed because the server rendered HTML didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <HotReload globalError={[...]} webSocket={WebSocket} staticIndicatorState={{pathname:null, ...}}>
+      <AppDevOverlayErrorBoundary globalError={[...]}>
+        <ReplaySsrOnlyErrors>
+        <DevRootHTTPAccessFallbackBoundary>
+          <HTTPAccessFallbackBoundary notFound={<NotAllowedRootHTTPFallbackError>}>
+            <HTTPAccessFallbackErrorBoundary pathname="/" notFound={<NotAllowedRootHTTPFallbackError>} ...>
+              <RedirectBoundary>
+                <RedirectErrorBoundary router={{...}}>
+                  <Head>
+                  <__next_root_layout_boundary__>
+                    <SegmentViewNode type="layout" pagePath="layout.tsx">
+                      <SegmentTrieNode>
+                      <link>
+                      <script>
+                      <script>
+                      <RootLayout>
+                        <html lang="en" suppressHydrationWarning={true}>
+                          <body
+-                           huiyi-version="2.2.0"
+-                           huiyi-id="ipajboopjibkhjjcigabebobijalonog"
+-                           huiyi-oem="default"
+                          >
+                            ...
+                              <header className="site-header">
+                                <div className="header-inner">
+                                  <LinkComponent>
+                                    <LinkComponent className="logo-link" href="/" aria-label="Sonic home">
+                                      <a
+                                        className="logo-link"
+                                        aria-label="Sonic home"
+                                        ref={function}
+                                        onClick={function onClick}
+                                        onMouseEnter={function onMouseEnter}
+                                        onTouchStart={function onTouchStart}
+                                        href="/"
+-                                       _mstaria-label="134290"
+-                                       _msthash="1"
+                                      >
+                                        <img
+                                          src="/uploads/2026-06/d1ef6637-f113-41f5-8972-474f7f641fc5.png"
+                                          alt="Sonic Logo"
+-                                         _mstalt="130780"
+-                                         _msthash="2"
+                                        >
+                                  <FloatingNav items={[...]}>
+                                    <nav
+                                      className="floating-nav-shell"
+                                      aria-label="Primary navigation"
+-                                     _mstaria-label="355901"
+-                                     _msthash="3"
+                                    >
+                                      <div className="floating-nav" ref={{current:null}}>
+                                        <motion.div>
+                                        <LinkComponent aria-current="page" className="floating-n..." href="/" ...>
+                                          <a aria-current="page" className="floating-n..." ref={function} ...>
+                                            <span>
+                                            <span
+                                              className="floating-nav-label"
+-                                             _msttexthash="43979"
+-                                             _msthash="4"
+                                            >
++                                             Home
+                                        <LinkComponent aria-current={undefined} className={"floating..."} href="/product" ...>
+                                          <a aria-current={undefined} className={"floating..."} ref={function} ...>
+                                            <span>
+                                            <span
+                                              className="floating-nav-label"
+-                                             _msttexthash="96902"
+-                                             _msthash="5"
+                                            >
++                                             Product
+                                        <LinkComponent aria-current={undefined} className={"floating..."} ...>
+                                          <a aria-current={undefined} className={"floating..."} ref={function} ...>
+                                            <span>
+                                            <span
+                                              className="floating-nav-label"
+-                                             _msttexthash="259870"
+-                                             _msthash="6"
+                                            >
++                                             Specifications
+                                        <LinkComponent aria-current={undefined} className={"floating..."} href="/about" ...>
+                                          <a aria-current={undefined} className={"floating..."} ref={function} ...>
+                                            <span>
+                                            <span
+                                              className="floating-nav-label"
+-                                             _msttexthash="60892"
+-                                             _msthash="7"
+                                            >
++                                             About
+                                        <LinkComponent aria-current={undefined} className={"floating..."} href="/pricing" ...>
+                                          <a aria-current={undefined} className={"floating..."} ref={function} ...>
+                                            <span>
+                                            <span
+                                              className="floating-nav-label"
+-                                             _msttexthash="93873"
+-                                             _msthash="8"
+                                            >
++                                             Pricing
+                                        <LinkComponent aria-current={undefined} className={"floating..."} href="/contact" ...>
+                                          <a aria-current={undefined} className={"floating..."} ref={function} ...>
+                                            <span>
+                                            <span
+                                              className="floating-nav-label"
+-                                             _msttexthash="94510"
+-                                             _msthash="9"
+                                            >
++                                             Contact
+                                  <div className="header-act...">
+                                    <button
+                                      className="icon-button"
+                                      type="button"
+                                      aria-label="Toggle theme"
+                                      data-theme-toggle={true}
+-                                     _mstaria-label="179049"
+-                                     _msthash="10"
+                                    >
+                                    <LinkComponent>
+                                      <LinkComponent className="button but..." href="/pricing">
+                                        <a className="button but..." ref={function} onClick={function onClick} ...>
++                                         Buy now
+-                                         <font _mstmutation="1" _msttexthash="81068" _msthash="11">
+                                          ...
+                  ...
+
+    at <unknown> (https://react.dev/link/hydration-mismatch)
+    at a (<anonymous>)
+    at Header (components\site\header.tsx:41:13)
+    at SiteShell (components\site\shell.tsx:14:7)
+    at HomePage (app\page.tsx:7:5)
+  39 |               </svg>
+  40 |             </button>
+> 41 |             <Link className="button button-outline desktop-buy" href={settings.headerCta.h...
+     |             ^
+  42 |               {settings.headerCta.label}
+  43 |               <svg viewBox="0 0 24 24" aria-hidden="true">
+  44 |                 <path d="m9 18 6-6-6-6" />
+[browser] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <HotReload globalError={[...]} webSocket={WebSocket} staticIndicatorState={{pathname:null, ...}}>
+      <AppDevOverlayErrorBoundary globalError={[...]}>
+        <ReplaySsrOnlyErrors>
+        <DevRootHTTPAccessFallbackBoundary>
+          <HTTPAccessFallbackBoundary notFound={<NotAllowedRootHTTPFallbackError>}>
+            <HTTPAccessFallbackErrorBoundary pathname="/" notFound={<NotAllowedRootHTTPFallbackError>} ...>
+              <RedirectBoundary>
+                <RedirectErrorBoundary router={{...}}>
+                  <Head>
+                  <__next_root_layout_boundary__>
+                    <SegmentViewNode type="layout" pagePath="layout.tsx">
+                      <SegmentTrieNode>
+                      <link>
+                      <script>
+                      <script>
+                      <RootLayout>
+                        <html lang="en" suppressHydrationWarning={true}>
+                          <body
+-                           huiyi-version="2.2.0"
+-                           huiyi-id="ipajboopjibkhjjcigabebobijalonog"
+-                           huiyi-oem="default"
+                          >
+                  ...
+ 
+[browser] Uncaught Error: Hydration failed because the server rendered HTML didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <HotReload globalError={[...]} webSocket={WebSocket} staticIndicatorState={{pathname:null, ...}}>
+      <AppDevOverlayErrorBoundary globalError={[...]}>
+        <ReplaySsrOnlyErrors>
+        <DevRootHTTPAccessFallbackBoundary>
+          <HTTPAccessFallbackBoundary notFound={<NotAllowedRootHTTPFallbackError>}>
+            <HTTPAccessFallbackErrorBoundary pathname="/" notFound={<NotAllowedRootHTTPFallbackError>} ...>
+              <RedirectBoundary>
+                <RedirectErrorBoundary router={{...}}>
+                  <Head>
+                  <__next_root_layout_boundary__>
+                    <SegmentViewNode type="layout" pagePath="layout.tsx">
+                      <SegmentTrieNode>
+                      <link>
+                      <script>
+                      <script>
+                      <RootLayout>
+                        <html lang="en" suppressHydrationWarning={true}>
+                          <body
+-                           huiyi-version="2.2.0"
+-                           huiyi-id="ipajboopjibkhjjcigabebobijalonog"
+-                           huiyi-oem="default"
+                          >
+                            ...
+                              <header className="site-header">
+                                <div className="header-inner">
+                                  <LinkComponent>
+                                    <LinkComponent className="logo-link" href="/" aria-label="Sonic home">
+                                      <a
+                                        className="logo-link"
+                                        aria-label="Sonic home"
+                                        ref={function}
+                                        onClick={function onClick}
+                                        onMouseEnter={function onMouseEnter}
+                                        onTouchStart={function onTouchStart}
+                                        href="/"
+-                                       _mstaria-label="134290"
+-                                       _msthash="1"
+                                      >
+                                        <img
+                                          src="/uploads/2026-06/d1ef6637-f113-41f5-8972-474f7f641fc5.png"
+                                          alt="Sonic Logo"
+-                                         _mstalt="130780"
+-                                         _msthash="2"
+                                        >
+                                  <FloatingNav items={[...]}>
+                                    <nav
+                                      className="floating-nav-shell"
+                                      aria-label="Primary navigation"
+-                                     _mstaria-label="355901"
+-                                     _msthash="3"
+                                    >
+                                      <div className="floating-nav" ref={{current:null}}>
+                                        <motion.div>
+                                        <LinkComponent aria-current="page" className="floating-n..." href="/" ...>
+                                          <a aria-current="page" className="floating-n..." ref={function} ...>
+                                            <span>
+                                            <span
+                                              className="floating-nav-label"
+-                                             _msttexthash="43979"
+-                                             _msthash="4"
+                                            >
++                                             Home
+                                        <LinkComponent aria-current={undefined} className={"floating..."} href="/product" ...>
+                                          <a aria-current={undefined} className={"floating..."} ref={function} ...>
+                                            <span>
+                                            <span
+                                              className="floating-nav-label"
+-                                             _msttexthash="96902"
+-                                             _msthash="5"
+                                            >
++                                             Product
+                                        <LinkComponent aria-current={undefined} className={"floating..."} ...>
+                                          <a aria-current={undefined} className={"floating..."} ref={function} ...>
+                                            <span>
+                                            <span
+                                              className="floating-nav-label"
+-                                             _msttexthash="259870"
+-                                             _msthash="6"
+                                            >
++                                             Specifications
+                                        <LinkComponent aria-current={undefined} className={"floating..."} href="/about" ...>
+                                          <a aria-current={undefined} className={"floating..."} ref={function} ...>
+                                            <span>
+                                            <span
+                                              className="floating-nav-label"
+-                                             _msttexthash="60892"
+-                                             _msthash="7"
+                                            >
++                                             About
+                                        <LinkComponent aria-current={undefined} className={"floating..."} href="/pricing" ...>
+                                          <a aria-current={undefined} className={"floating..."} ref={function} ...>
+                                            <span>
+                                            <span
+                                              className="floating-nav-label"
+-                                             _msttexthash="93873"
+-                                             _msthash="8"
+                                            >
++                                             Pricing
+                                        <LinkComponent aria-current={undefined} className={"floating..."} href="/contact" ...>
+                                          <a aria-current={undefined} className={"floating..."} ref={function} ...>
+                                            <span>
+                                            <span
+                                              className="floating-nav-label"
+-                                             _msttexthash="94510"
+-                                             _msthash="9"
+                                            >
++                                             Contact
+                                  <div className="header-act...">
+                                    <button
+                                      className="icon-button"
+                                      type="button"
+                                      aria-label="Toggle theme"
+                                      data-theme-toggle={true}
+-                                     _mstaria-label="179049"
+-                                     _msthash="10"
+                                    >
+                                    <LinkComponent>
+                                      <LinkComponent className="button but..." href="/pricing">
+                                        <a className="button but..." ref={function} onClick={function onClick} ...>
++                                         Buy now
+-                                         <font _mstmutation="1" _msttexthash="81068" _msthash="11">
+                                          ...
+                  ...
+
+    at <unknown> (https://react.dev/link/hydration-mismatch)
+    at a (<anonymous>)
+    at Header (components\site\header.tsx:41:13)
+    at SiteShell (components\site\shell.tsx:14:7)
+    at HomePage (app\page.tsx:7:5)
+  39 |               </svg>
+  40 |             </button>
+> 41 |             <Link className="button button-outline desktop-buy" href={settings.headerCta.h...
+     |             ^
+  42 |               {settings.headerCta.label}
+  43 |               <svg viewBox="0 0 24 24" aria-hidden="true">
+  44 |                 <path d="m9 18 6-6-6-6" />
+[browser] Uncaught Error: Hydration failed because the server rendered HTML didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <HotReload globalError={[...]} webSocket={WebSocket} staticIndicatorState={{pathname:null, ...}}>
+      <AppDevOverlayErrorBoundary globalError={[...]}>
+        <ReplaySsrOnlyErrors>
+        <DevRootHTTPAccessFallbackBoundary>
+          <HTTPAccessFallbackBoundary notFound={<NotAllowedRootHTTPFallbackError>}>
+            <HTTPAccessFallbackErrorBoundary pathname="/" notFound={<NotAllowedRootHTTPFallbackError>} ...>
+              <RedirectBoundary>
+                <RedirectErrorBoundary router={{...}}>
+                  <Head>
+                  <__next_root_layout_boundary__>
+                    <SegmentViewNode type="layout" pagePath="layout.tsx">
+                      <SegmentTrieNode>
+                      <link>
+                      <script>
+                      <script>
+                      <RootLayout>
+                        <html lang="en" suppressHydrationWarning={true}>
+                          <body
+-                           huiyi-version="2.2.0"
+-                           huiyi-id="ipajboopjibkhjjcigabebobijalonog"
+-                           huiyi-oem="default"
+                          >
+                            ...
+                              <header className="site-header">
+                                <div className="header-inner">
+                                  <LinkComponent>
+                                    <LinkComponent className="logo-link" href="/" aria-label="Sonic home">
+                                      <a
+                                        className="logo-link"
+                                        aria-label="Sonic home"
+                                        ref={function}
+                                        onClick={function onClick}
+                                        onMouseEnter={function onMouseEnter}
+                                        onTouchStart={function onTouchStart}
+                                        href="/"
+-                                       _mstaria-label="134290"
+-                                       _msthash="1"
+                                      >
+                                        <img
+                                          src="/uploads/2026-06/d1ef6637-f113-41f5-8972-474f7f641fc5.png"
+                                          alt="Sonic Logo"
+-                                         _mstalt="130780"
+-                                         _msthash="2"
+                                        >
+                                  <FloatingNav items={[...]}>
+                                    <nav
+                                      className="floating-nav-shell"
+                                      aria-label="Primary navigation"
+-                                     _mstaria-label="355901"
+-                                     _msthash="3"
+                                    >
+                                      <div className="floating-nav" ref={{current:null}}>
+                                        <motion.div>
+                                        <LinkComponent aria-current="page" className="floating-n..." href="/" ...>
+                                          <a aria-current="page" className="floating-n..." ref={function} ...>
+                                            <span>
+                                            <span
+                                              className="floating-nav-label"
+-                                             _msttexthash="43979"
+-                                             _msthash="4"
+                                            >
++                                             Home
+                                        <LinkComponent aria-current={undefined} className={"floating..."} href="/product" ...>
+                                          <a aria-current={undefined} className={"floating..."} ref={function} ...>
+                                            <span>
+                                            <span
+                                              className="floating-nav-label"
+-                                             _msttexthash="96902"
+-                                             _msthash="5"
+                                            >
++                                             Product
+                                        <LinkComponent aria-current={undefined} className={"floating..."} ...>
+                                          <a aria-current={undefined} className={"floating..."} ref={function} ...>
+                                            <span>
+                                            <span
+                                              className="floating-nav-label"
+-                                             _msttexthash="259870"
+-                                             _msthash="6"
+                                            >
++                                             Specifications
+                                        <LinkComponent aria-current={undefined} className={"floating..."} href="/about" ...>
+                                          <a aria-current={undefined} className={"floating..."} ref={function} ...>
+                                            <span>
+                                            <span
+                                              className="floating-nav-label"
+-                                             _msttexthash="60892"
+-                                             _msthash="7"
+                                            >
++                                             About
+                                        <LinkComponent aria-current={undefined} className={"floating..."} href="/pricing" ...>
+                                          <a aria-current={undefined} className={"floating..."} ref={function} ...>
+                                            <span>
+                                            <span
+                                              className="floating-nav-label"
+-                                             _msttexthash="93873"
+-                                             _msthash="8"
+                                            >
++                                             Pricing
+                                        <LinkComponent aria-current={undefined} className={"floating..."} href="/contact" ...>
+                                          <a aria-current={undefined} className={"floating..."} ref={function} ...>
+                                            <span>
+                                            <span
+                                              className="floating-nav-label"
+-                                             _msttexthash="94510"
+-                                             _msthash="9"
+                                            >
++                                             Contact
+                                  <div className="header-act...">
+                                    <button
+                                      className="icon-button"
+                                      type="button"
+                                      aria-label="Toggle theme"
+                                      data-theme-toggle={true}
+-                                     _mstaria-label="179049"
+-                                     _msthash="10"
+                                    >
+                                    <LinkComponent>
+                                      <LinkComponent className="button but..." href="/pricing">
+                                        <a className="button but..." ref={function} onClick={function onClick} ...>
++                                         Buy now
+-                                         <font _mstmutation="1" _msttexthash="81068" _msthash="11">
+                                          ...
+                  ...
+
+    at <unknown> (https://react.dev/link/hydration-mismatch)
+    at a (<anonymous>)
+    at Header (components\site\header.tsx:41:13)
+    at SiteShell (components\site\shell.tsx:14:7)
+    at HomePage (app\page.tsx:7:5)
+  39 |               </svg>
+  40 |             </button>
+> 41 |             <Link className="button button-outline desktop-buy" href={settings.headerCta.h...
+     |             ^
+  42 |               {settings.headerCta.label}
+  43 |               <svg viewBox="0 0 24 24" aria-hidden="true">
+  44 |                 <path d="m9 18 6-6-6-6" />
+[browser] Uncaught Error: Hydration failed because the server rendered text didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <HotReload globalError={[...]} webSocket={WebSocket} staticIndicatorState={{pathname:null, ...}}>
+      <AppDevOverlayErrorBoundary globalError={[...]}>
+        <ReplaySsrOnlyErrors>
+        <DevRootHTTPAccessFallbackBoundary>
+          <HTTPAccessFallbackBoundary notFound={<NotAllowedRootHTTPFallbackError>}>
+            <HTTPAccessFallbackErrorBoundary pathname="/" notFound={<NotAllowedRootHTTPFallbackError>} ...>
+              <RedirectBoundary>
+                <RedirectErrorBoundary router={{...}}>
+                  <Head>
+                  <__next_root_layout_boundary__>
+                    <SegmentViewNode type="layout" pagePath="layout.tsx">
+                      <SegmentTrieNode>
+                      <link>
+                      <script>
+                      <script>
+                      <RootLayout>
+                        <html lang="en" suppressHydrationWarning={true}>
+                          <body
+-                           huiyi-version="2.2.0"
+-                           huiyi-id="ipajboopjibkhjjcigabebobijalonog"
+-                           huiyi-oem="default"
+                          >
+                            ...
+                              <header className="site-header">
+                                <div className="header-inner">
+                                  <LinkComponent>
+                                    <LinkComponent className="logo-link" href="/" aria-label="Sonic home">
+                                      <a
+                                        className="logo-link"
++                                       aria-label="Sonic home"
+-                                       aria-label="声波家"
+                                        ref={function}
+                                        onClick={function onClick}
+                                        onMouseEnter={function onMouseEnter}
+                                        onTouchStart={function onTouchStart}
+                                        href="/"
+-                                       _mstaria-label="134290"
+-                                       _msthash="1"
+                                      >
+                                        <img
+                                          src="/uploads/2026-06/d1ef6637-f113-41f5-8972-474f7f641fc5.png"
++                                         alt="Sonic Logo"
+-                                         alt="索尼克标志"
+-                                         _mstalt="130780"
+-                                         _msthash="2"
+                                        >
+                                  <FloatingNav items={[...]}>
+                                    <nav
+                                      className="floating-nav-shell"
++                                     aria-label="Primary navigation"
+-                                     aria-label="主要导航"
+-                                     _mstaria-label="355901"
+-                                     _msthash="3"
+                                    >
+                                      ...
+                                        <LinkComponent aria-current="page" className="floating-n..." href="/" ...>
+                                          <a aria-current="page" className="floating-n..." ref={function} ...>
+                                            <span>
+                                            <span
+                                              className="floating-nav-label"
+-                                             _msttexthash="7636954"
+-                                             _msthash="4"
+                                            >
++                                             Home
+-                                             首页
+                                  ...
+                  ...
+
+    at <unknown> (https://react.dev/link/hydration-mismatch)
+    at span (<anonymous>)
+    at <unknown> (components/site/floating-nav.tsx:89:15)
+    at Array.map (<anonymous>)
+    at FloatingNav (components/site/floating-nav.tsx:75:19)
+    at Header (components\site\header.tsx:33:11)
+    at SiteShell (components\site\shell.tsx:14:7)
+    at HomePage (app\page.tsx:7:5)
+  87 |             >
+  88 |               <span className="floating-nav-icon">{iconForItem(item)}</span>
+> 89 |               <span className="floating-nav-label">{item.label}</span>
+     |               ^
+  90 |             </Link>
+  91 |           );
+  92 |         })}
+[browser] Uncaught Error: Hydration failed because the server rendered text didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <HotReload globalError={[...]} webSocket={WebSocket} staticIndicatorState={{pathname:null, ...}}>
+      <AppDevOverlayErrorBoundary globalError={[...]}>
+        <ReplaySsrOnlyErrors>
+        <DevRootHTTPAccessFallbackBoundary>
+          <HTTPAccessFallbackBoundary notFound={<NotAllowedRootHTTPFallbackError>}>
+            <HTTPAccessFallbackErrorBoundary pathname="/" notFound={<NotAllowedRootHTTPFallbackError>} ...>
+              <RedirectBoundary>
+                <RedirectErrorBoundary router={{...}}>
+                  <Head>
+                  <__next_root_layout_boundary__>
+                    <SegmentViewNode type="layout" pagePath="layout.tsx">
+                      <SegmentTrieNode>
+                      <link>
+                      <script>
+                      <script>
+                      <RootLayout>
+                        <html lang="en" suppressHydrationWarning={true}>
+                          <body
+-                           huiyi-version="2.2.0"
+-                           huiyi-id="ipajboopjibkhjjcigabebobijalonog"
+-                           huiyi-oem="default"
+                          >
+                            ...
+                              <header className="site-header">
+                                <div className="header-inner">
+                                  <LinkComponent>
+                                    <LinkComponent className="logo-link" href="/" aria-label="Sonic home">
+                                      <a
+                                        className="logo-link"
++                                       aria-label="Sonic home"
+-                                       aria-label="声波家"
+                                        ref={function}
+                                        onClick={function onClick}
+                                        onMouseEnter={function onMouseEnter}
+                                        onTouchStart={function onTouchStart}
+                                        href="/"
+-                                       _mstaria-label="134290"
+-                                       _msthash="1"
+                                      >
+                                        <img
+                                          src="/uploads/2026-06/d1ef6637-f113-41f5-8972-474f7f641fc5.png"
++                                         alt="Sonic Logo"
+-                                         alt="索尼克标志"
+-                                         _mstalt="130780"
+-                                         _msthash="2"
+                                        >
+                                  <FloatingNav items={[...]}>
+                                    <nav
+                                      className="floating-nav-shell"
++                                     aria-label="Primary navigation"
+-                                     aria-label="主要导航"
+-                                     _mstaria-label="355901"
+-                                     _msthash="3"
+                                    >
+                                      ...
+                                        <LinkComponent aria-current="page" className="floating-n..." href="/" ...>
+                                          <a aria-current="page" className="floating-n..." ref={function} ...>
+                                            <span>
+                                            <span
+                                              className="floating-nav-label"
+-                                             _msttexthash="7636954"
+-                                             _msthash="4"
+                                            >
++                                             Home
+-                                             首页
+                                  ...
+                  ...
+
+    at <unknown> (https://react.dev/link/hydration-mismatch)
+    at span (<anonymous>)
+    at <unknown> (components/site/floating-nav.tsx:89:15)
+    at Array.map (<anonymous>)
+    at FloatingNav (components/site/floating-nav.tsx:75:19)
+    at Header (components\site\header.tsx:33:11)
+    at SiteShell (components\site\shell.tsx:14:7)
+    at HomePage (app\page.tsx:7:5)
+  87 |             >
+  88 |               <span className="floating-nav-icon">{iconForItem(item)}</span>
+> 89 |               <span className="floating-nav-label">{item.label}</span>
+     |               ^
+  90 |             </Link>
+  91 |           );
+  92 |         })}
+[browser] Uncaught Error: Hydration failed because the server rendered text didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <HotReload globalError={[...]} webSocket={WebSocket} staticIndicatorState={{pathname:null, ...}}>
+      <AppDevOverlayErrorBoundary globalError={[...]}>
+        <ReplaySsrOnlyErrors>
+        <DevRootHTTPAccessFallbackBoundary>
+          <HTTPAccessFallbackBoundary notFound={<NotAllowedRootHTTPFallbackError>}>
+            <HTTPAccessFallbackErrorBoundary pathname="/" notFound={<NotAllowedRootHTTPFallbackError>} ...>
+              <RedirectBoundary>
+                <RedirectErrorBoundary router={{...}}>
+                  <Head>
+                  <__next_root_layout_boundary__>
+                    <SegmentViewNode type="layout" pagePath="layout.tsx">
+                      <SegmentTrieNode>
+                      <link>
+                      <script>
+                      <script>
+                      <RootLayout>
+                        <html lang="en" suppressHydrationWarning={true}>
+                          <body
+-                           huiyi-version="2.2.0"
+-                           huiyi-id="ipajboopjibkhjjcigabebobijalonog"
+-                           huiyi-oem="default"
+                          >
+                            ...
+                              <header className="site-header">
+                                <div className="header-inner">
+                                  <LinkComponent>
+                                    <LinkComponent className="logo-link" href="/" aria-label="Sonic home">
+                                      <a
+                                        className="logo-link"
++                                       aria-label="Sonic home"
+-                                       aria-label="声波家"
+                                        ref={function}
+                                        onClick={function onClick}
+                                        onMouseEnter={function onMouseEnter}
+                                        onTouchStart={function onTouchStart}
+                                        href="/"
+-                                       _mstaria-label="134290"
+-                                       _msthash="1"
+                                      >
+                                        <img
+                                          src="/uploads/2026-06/d1ef6637-f113-41f5-8972-474f7f641fc5.png"
++                                         alt="Sonic Logo"
+-                                         alt="索尼克标志"
+-                                         _mstalt="130780"
+-                                         _msthash="2"
+                                        >
+                                  <FloatingNav items={[...]}>
+                                    <nav
+                                      className="floating-nav-shell"
++                                     aria-label="Primary navigation"
+-                                     aria-label="主要导航"
+-                                     _mstaria-label="355901"
+-                                     _msthash="3"
+                                    >
+                                      ...
+                                        <LinkComponent aria-current="page" className="floating-n..." href="/" ...>
+                                          <a aria-current="page" className="floating-n..." ref={function} ...>
+                                            <span>
+                                            <span
+                                              className="floating-nav-label"
+-                                             _msttexthash="7636954"
+-                                             _msthash="4"
+                                            >
++                                             Home
+-                                             首页
+                                  ...
+                  ...
+
+    at <unknown> (https://react.dev/link/hydration-mismatch)
+    at span (<anonymous>)
+    at <unknown> (components/site/floating-nav.tsx:89:15)
+    at Array.map (<anonymous>)
+    at FloatingNav (components/site/floating-nav.tsx:75:19)
+    at Header (components\site\header.tsx:33:11)
+    at SiteShell (components\site\shell.tsx:14:7)
+    at HomePage (app\page.tsx:7:5)
+  87 |             >
+  88 |               <span className="floating-nav-icon">{iconForItem(item)}</span>
+> 89 |               <span className="floating-nav-label">{item.label}</span>
+     |               ^
+  90 |             </Link>
+  91 |           );
+  92 |         })}
+[browser] Uncaught Error: Hydration failed because the server rendered HTML didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <HotReload globalError={[...]} webSocket={WebSocket} staticIndicatorState={{pathname:null, ...}}>
+      <AppDevOverlayErrorBoundary globalError={[...]}>
+        <ReplaySsrOnlyErrors>
+        <DevRootHTTPAccessFallbackBoundary>
+          <HTTPAccessFallbackBoundary notFound={<NotAllowedRootHTTPFallbackError>}>
+            <HTTPAccessFallbackErrorBoundary pathname="/" notFound={<NotAllowedRootHTTPFallbackError>} ...>
+              <RedirectBoundary>
+                <RedirectErrorBoundary router={{...}}>
+                  <Head>
+                  <__next_root_layout_boundary__>
+                    <SegmentViewNode type="layout" pagePath="layout.tsx">
+                      <SegmentTrieNode>
+                      <link>
+                      <script>
+                      <script>
+                      <RootLayout>
+                        <html lang="en" suppressHydrationWarning={true}>
+                          <body
+-                           huiyi-version="2.2.0"
+-                           huiyi-id="ipajboopjibkhjjcigabebobijalonog"
+-                           huiyi-oem="default"
+                          >
+                            ...
+                              <header className="site-header">
+                                <div className="header-inner">
+                                  <LinkComponent>
+                                    <LinkComponent className="logo-link" href="/" aria-label="Sonic home">
+                                      <a
+                                        className="logo-link"
+                                        aria-label="Sonic home"
+                                        ref={function}
+                                        onClick={function onClick}
+                                        onMouseEnter={function onMouseEnter}
+                                        onTouchStart={function onTouchStart}
+                                        href="/"
+-                                       _mstaria-label="134290"
+-                                       _msthash="1"
+                                      >
+                                        <img
+                                          src="/uploads/2026-06/d1ef6637-f113-41f5-8972-474f7f641fc5.png"
+                                          alt="Sonic Logo"
+-                                         _mstalt="130780"
+-                                         _msthash="2"
+                                        >
+                                  <FloatingNav items={[...]}>
+                                    <nav
+                                      className="floating-nav-shell"
+                                      aria-label="Primary navigation"
+-                                     _mstaria-label="355901"
+-                                     _msthash="3"
+                                    >
+                                      <div className="floating-nav" ref={{current:null}}>
+                                        <motion.div>
+                                        <LinkComponent aria-current="page" className="floating-n..." href="/" ...>
+                                          <a aria-current="page" className="floating-n..." ref={function} ...>
+                                            <span>
+                                            <span
+                                              className="floating-nav-label"
+-                                             _msttexthash="43979"
+-                                             _msthash="4"
+                                            >
++                                             Home
+                                        <LinkComponent aria-current={undefined} className={"floating..."} href="/product" ...>
+                                          <a aria-current={undefined} className={"floating..."} ref={function} ...>
+                                            <span>
+                                            <span
+                                              className="floating-nav-label"
+-                                             _msttexthash="96902"
+-                                             _msthash="5"
+                                            >
++                                             Product
+                                        <LinkComponent aria-current={undefined} className={"floating..."} ...>
+                                          <a aria-current={undefined} className={"floating..."} ref={function} ...>
+                                            <span>
+                                            <span
+                                              className="floating-nav-label"
+-                                             _msttexthash="259870"
+-                                             _msthash="6"
+                                            >
++                                             Specifications
+                                        <LinkComponent aria-current={undefined} className={"floating..."} href="/about" ...>
+                                          <a aria-current={undefined} className={"floating..."} ref={function} ...>
+                                            <span>
+                                            <span
+                                              className="floating-nav-label"
+-                                             _msttexthash="60892"
+-                                             _msthash="7"
+                                            >
++                                             About
+                                        <LinkComponent aria-current={undefined} className={"floating..."} href="/pricing" ...>
+                                          <a aria-current={undefined} className={"floating..."} ref={function} ...>
+                                            <span>
+                                            <span
+                                              className="floating-nav-label"
+-                                             _msttexthash="93873"
+-                                             _msthash="8"
+                                            >
++                                             Pricing
+                                        <LinkComponent aria-current={undefined} className={"floating..."} href="/contact" ...>
+                                          <a aria-current={undefined} className={"floating..."} ref={function} ...>
+                                            <span>
+                                            <span
+                                              className="floating-nav-label"
+-                                             _msttexthash="94510"
+-                                             _msthash="9"
+                                            >
++                                             Contact
+                                  <div className="header-act...">
+                                    <button
+                                      className="icon-button"
+                                      type="button"
+                                      aria-label="Toggle theme"
+                                      data-theme-toggle={true}
+-                                     _mstaria-label="179049"
+-                                     _msthash="10"
+                                    >
+                                    <LinkComponent>
+                                      <LinkComponent className="button but..." href="/pricing">
+                                        <a className="button but..." ref={function} onClick={function onClick} ...>
++                                         Buy now
+-                                         <font _mstmutation="1" _msttexthash="81068" _msthash="11">
+                                          ...
+                  ...
+
+    at <unknown> (https://react.dev/link/hydration-mismatch)
+    at a (<anonymous>)
+    at Header (components\site\header.tsx:41:13)
+    at SiteShell (components\site\shell.tsx:14:7)
+    at HomePage (app\page.tsx:7:5)
+  39 |               </svg>
+  40 |             </button>
+> 41 |             <Link className="button button-outline desktop-buy" href={settings.headerCta.h...
+     |             ^
+  42 |               {settings.headerCta.label}
+  43 |               <svg viewBox="0 0 24 24" aria-hidden="true">
+  44 |                 <path d="m9 18 6-6-6-6" />
+[browser] Uncaught Error: Hydration failed because the server rendered HTML didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <HotReload globalError={[...]} webSocket={WebSocket} staticIndicatorState={{pathname:null, ...}}>
+      <AppDevOverlayErrorBoundary globalError={[...]}>
+        <ReplaySsrOnlyErrors>
+        <DevRootHTTPAccessFallbackBoundary>
+          <HTTPAccessFallbackBoundary notFound={<NotAllowedRootHTTPFallbackError>}>
+            <HTTPAccessFallbackErrorBoundary pathname="/" notFound={<NotAllowedRootHTTPFallbackError>} ...>
+              <RedirectBoundary>
+                <RedirectErrorBoundary router={{...}}>
+                  <Head>
+                  <__next_root_layout_boundary__>
+                    <SegmentViewNode type="layout" pagePath="layout.tsx">
+                      <SegmentTrieNode>
+                      <link>
+                      <script>
+                      <script>
+                      <RootLayout>
+                        <html lang="en" suppressHydrationWarning={true}>
+                          <body
+-                           huiyi-version="2.2.0"
+-                           huiyi-id="ipajboopjibkhjjcigabebobijalonog"
+-                           huiyi-oem="default"
+                          >
+                            ...
+                              <header className="site-header">
+                                <div className="header-inner">
+                                  <LinkComponent>
+                                    <LinkComponent className="logo-link" href="/" aria-label="Sonic home">
+                                      <a
+                                        className="logo-link"
+                                        aria-label="Sonic home"
+                                        ref={function}
+                                        onClick={function onClick}
+                                        onMouseEnter={function onMouseEnter}
+                                        onTouchStart={function onTouchStart}
+                                        href="/"
+-                                       _mstaria-label="134290"
+-                                       _msthash="1"
+                                      >
+                                        <img
+                                          src="/uploads/2026-06/d1ef6637-f113-41f5-8972-474f7f641fc5.png"
+                                          alt="Sonic Logo"
+-                                         _mstalt="130780"
+-                                         _msthash="2"
+                                        >
+                                  <FloatingNav items={[...]}>
+                                    <nav
+                                      className="floating-nav-shell"
+                                      aria-label="Primary navigation"
+-                                     _mstaria-label="355901"
+-                                     _msthash="3"
+                                    >
+                                      <div className="floating-nav" ref={{current:null}}>
+                                        <motion.div>
+                                        <LinkComponent aria-current="page" className="floating-n..." href="/" ...>
+                                          <a aria-current="page" className="floating-n..." ref={function} ...>
+                                            <span>
+                                            <span
+                                              className="floating-nav-label"
+-                                             _msttexthash="43979"
+-                                             _msthash="4"
+                                            >
++                                             Home
+                                        <LinkComponent aria-current={undefined} className={"floating..."} href="/product" ...>
+                                          <a aria-current={undefined} className={"floating..."} ref={function} ...>
+                                            <span>
+                                            <span
+                                              className="floating-nav-label"
+-                                             _msttexthash="96902"
+-                                             _msthash="5"
+                                            >
++                                             Product
+                                        <LinkComponent aria-current={undefined} className={"floating..."} ...>
+                                          <a aria-current={undefined} className={"floating..."} ref={function} ...>
+                                            <span>
+                                            <span
+                                              className="floating-nav-label"
+-                                             _msttexthash="259870"
+-                                             _msthash="6"
+                                            >
++                                             Specifications
+                                        <LinkComponent aria-current={undefined} className={"floating..."} href="/about" ...>
+                                          <a aria-current={undefined} className={"floating..."} ref={function} ...>
+                                            <span>
+                                            <span
+                                              className="floating-nav-label"
+-                                             _msttexthash="60892"
+-                                             _msthash="7"
+                                            >
++                                             About
+                                        <LinkComponent aria-current={undefined} className={"floating..."} href="/pricing" ...>
+                                          <a aria-current={undefined} className={"floating..."} ref={function} ...>
+                                            <span>
+                                            <span
+                                              className="floating-nav-label"
+-                                             _msttexthash="93873"
+-                                             _msthash="8"
+                                            >
++                                             Pricing
+                                        <LinkComponent aria-current={undefined} className={"floating..."} href="/contact" ...>
+                                          <a aria-current={undefined} className={"floating..."} ref={function} ...>
+                                            <span>
+                                            <span
+                                              className="floating-nav-label"
+-                                             _msttexthash="94510"
+-                                             _msthash="9"
+                                            >
++                                             Contact
+                                  <div className="header-act...">
+                                    <button
+                                      className="icon-button"
+                                      type="button"
+                                      aria-label="Toggle theme"
+                                      data-theme-toggle={true}
+-                                     _mstaria-label="179049"
+-                                     _msthash="10"
+                                    >
+                                    <LinkComponent>
+                                      <LinkComponent className="button but..." href="/pricing">
+                                        <a className="button but..." ref={function} onClick={function onClick} ...>
++                                         Buy now
+-                                         <font _mstmutation="1" _msttexthash="81068" _msthash="11">
+                                          ...
+                  ...
+
+    at <unknown> (https://react.dev/link/hydration-mismatch)
+    at a (<anonymous>)
+    at Header (components\site\header.tsx:41:13)
+    at SiteShell (components\site\shell.tsx:14:7)
+    at HomePage (app\page.tsx:7:5)
+  39 |               </svg>
+  40 |             </button>
+> 41 |             <Link className="button button-outline desktop-buy" href={settings.headerCta.h...
+     |             ^
+  42 |               {settings.headerCta.label}
+  43 |               <svg viewBox="0 0 24 24" aria-hidden="true">
+  44 |                 <path d="m9 18 6-6-6-6" />
+[browser] Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+[browser] Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+⨯ ./lib/i18n.ts:2:1
+You're importing a module that depends on "next/headers". This API is only available in Server Components in the App Router, but you are using it in the Pages Router.
+    Learn more: https://nextjs.org/docs/app/building-your-application/rendering/server-components
+  [90m1 |[0m [36mimport[0m [36mtype[0m { [33mParsedBlock[0m } [36mfrom[0m [32m"@/lib/db"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { headers } [36mfrom[0m [32m"next/headers"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m
+  [90m4 |[0m [36mexport[0m [36mtype[0m [33mLocale[0m = [32m"en"[0m | [32m"zh"[0m;
+  [90m5 |[0m
+
+Ecmascript file had an error
+
+Import traces:
+  Server Component:
+    ./lib/i18n.ts
+    ./components/site/shell.tsx
+    ./app/page.tsx
+
+  Client Component Browser:
+    ./lib/i18n.ts [Client Component Browser]
+    ./components/site/floating-nav.tsx [Client Component Browser]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./lib/i18n.ts [Client Component SSR]
+    ./components/site/floating-nav.tsx [Client Component SSR]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+
+⨯ ./lib/i18n.ts:2:1
+You're importing a module that depends on "next/headers". This API is only available in Server Components in the App Router, but you are using it in the Pages Router.
+    Learn more: https://nextjs.org/docs/app/building-your-application/rendering/server-components
+  [90m1 |[0m [36mimport[0m [36mtype[0m { [33mParsedBlock[0m } [36mfrom[0m [32m"@/lib/db"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { headers } [36mfrom[0m [32m"next/headers"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m
+  [90m4 |[0m [36mexport[0m [36mtype[0m [33mLocale[0m = [32m"en"[0m | [32m"zh"[0m;
+  [90m5 |[0m
+
+Ecmascript file had an error
+
+Import traces:
+  Server Component:
+    ./lib/i18n.ts
+    ./components/site/shell.tsx
+    ./app/page.tsx
+
+  Client Component Browser:
+    ./lib/i18n.ts [Client Component Browser]
+    ./components/site/floating-nav.tsx [Client Component Browser]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./lib/i18n.ts [Client Component SSR]
+    ./components/site/floating-nav.tsx [Client Component SSR]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+
+⨯ ./lib/i18n.ts:2:1
+You're importing a module that depends on "next/headers". This API is only available in Server Components in the App Router, but you are using it in the Pages Router.
+    Learn more: https://nextjs.org/docs/app/building-your-application/rendering/server-components
+  [90m1 |[0m [36mimport[0m [36mtype[0m { [33mParsedBlock[0m } [36mfrom[0m [32m"@/lib/db"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { headers } [36mfrom[0m [32m"next/headers"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m
+  [90m4 |[0m [36mexport[0m [36mtype[0m [33mLocale[0m = [32m"en"[0m | [32m"zh"[0m;
+  [90m5 |[0m
+
+Ecmascript file had an error
+
+Import traces:
+  Server Component:
+    ./lib/i18n.ts
+    ./components/site/shell.tsx
+    ./app/page.tsx
+
+  Client Component Browser:
+    ./lib/i18n.ts [Client Component Browser]
+    ./components/site/floating-nav.tsx [Client Component Browser]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./lib/i18n.ts [Client Component SSR]
+    ./components/site/floating-nav.tsx [Client Component SSR]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+
+⨯ ./lib/i18n.ts:2:1
+You're importing a module that depends on "next/headers". This API is only available in Server Components in the App Router, but you are using it in the Pages Router.
+    Learn more: https://nextjs.org/docs/app/building-your-application/rendering/server-components
+  [90m1 |[0m [36mimport[0m [36mtype[0m { [33mParsedBlock[0m } [36mfrom[0m [32m"@/lib/db"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { headers } [36mfrom[0m [32m"next/headers"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m
+  [90m4 |[0m [36mexport[0m [36mtype[0m [33mLocale[0m = [32m"en"[0m | [32m"zh"[0m;
+  [90m5 |[0m
+
+Ecmascript file had an error
+
+Import traces:
+  Server Component:
+    ./lib/i18n.ts
+    ./components/site/shell.tsx
+    ./app/page.tsx
+
+  Client Component Browser:
+    ./lib/i18n.ts [Client Component Browser]
+    ./components/site/floating-nav.tsx [Client Component Browser]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./lib/i18n.ts [Client Component SSR]
+    ./components/site/floating-nav.tsx [Client Component SSR]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+
+[browser] ./lib/i18n.ts:2:1
+You're importing a module that depends on "next/headers". This API is only available in Server Components in the App Router, but you are using it in the Pages Router.
+    Learn more: https://nextjs.org/docs/app/building-your-application/rendering/server-components
+  1 | import type { ParsedBlock } from "@/lib/db";
+> 2 | import { headers } from "next/headers";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | export type Locale = "en" | "zh";
+  5 |
+
+Ecmascript file had an error
+
+Import traces:
+  Server Component:
+    ./lib/i18n.ts
+    ./components/site/shell.tsx
+    ./app/page.tsx
+
+  Client Component Browser:
+    ./lib/i18n.ts [Client Component Browser]
+    ./components/site/floating-nav.tsx [Client Component Browser]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./lib/i18n.ts [Client Component SSR]
+    ./components/site/floating-nav.tsx [Client Component SSR]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component] 
+[browser] ./lib/i18n.ts:2:1
+You're importing a module that depends on "next/headers". This API is only available in Server Components in the App Router, but you are using it in the Pages Router.
+    Learn more: https://nextjs.org/docs/app/building-your-application/rendering/server-components
+  1 | import type { ParsedBlock } from "@/lib/db";
+> 2 | import { headers } from "next/headers";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | export type Locale = "en" | "zh";
+  5 |
+
+Ecmascript file had an error
+
+Import traces:
+  Server Component:
+    ./lib/i18n.ts
+    ./components/site/shell.tsx
+    ./app/page.tsx
+
+  Client Component Browser:
+    ./lib/i18n.ts [Client Component Browser]
+    ./components/site/floating-nav.tsx [Client Component Browser]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./lib/i18n.ts [Client Component SSR]
+    ./components/site/floating-nav.tsx [Client Component SSR]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component] 
+[browser] ./lib/i18n.ts:2:1
+You're importing a module that depends on "next/headers". This API is only available in Server Components in the App Router, but you are using it in the Pages Router.
+    Learn more: https://nextjs.org/docs/app/building-your-application/rendering/server-components
+  1 | import type { ParsedBlock } from "@/lib/db";
+> 2 | import { headers } from "next/headers";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | export type Locale = "en" | "zh";
+  5 |
+
+Ecmascript file had an error
+
+Import traces:
+  Server Component:
+    ./lib/i18n.ts
+    ./components/site/shell.tsx
+    ./app/page.tsx
+
+  Client Component Browser:
+    ./lib/i18n.ts [Client Component Browser]
+    ./components/site/floating-nav.tsx [Client Component Browser]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./lib/i18n.ts [Client Component SSR]
+    ./components/site/floating-nav.tsx [Client Component SSR]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component] 
+[browser] ./lib/i18n.ts:2:1
+You're importing a module that depends on "next/headers". This API is only available in Server Components in the App Router, but you are using it in the Pages Router.
+    Learn more: https://nextjs.org/docs/app/building-your-application/rendering/server-components
+  1 | import type { ParsedBlock } from "@/lib/db";
+> 2 | import { headers } from "next/headers";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | export type Locale = "en" | "zh";
+  5 |
+
+Ecmascript file had an error
+
+Import traces:
+  Server Component:
+    ./lib/i18n.ts
+    ./components/site/shell.tsx
+    ./app/page.tsx
+
+  Client Component Browser:
+    ./lib/i18n.ts [Client Component Browser]
+    ./components/site/floating-nav.tsx [Client Component Browser]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./lib/i18n.ts [Client Component SSR]
+    ./components/site/floating-nav.tsx [Client Component SSR]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component] 
+⨯ ./lib/i18n.ts:2:1
+You're importing a module that depends on "next/headers". This API is only available in Server Components in the App Router, but you are using it in the Pages Router.
+    Learn more: https://nextjs.org/docs/app/building-your-application/rendering/server-components
+  [90m1 |[0m [36mimport[0m [36mtype[0m { [33mParsedBlock[0m } [36mfrom[0m [32m"@/lib/db"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { headers } [36mfrom[0m [32m"next/headers"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m
+  [90m4 |[0m [36mexport[0m [36mtype[0m [33mLocale[0m = [32m"en"[0m | [32m"zh"[0m;
+  [90m5 |[0m
+
+Ecmascript file had an error
+
+Import traces:
+  Server Component:
+    ./lib/i18n.ts
+    ./components/site/shell.tsx
+    ./app/page.tsx
+
+  Client Component Browser:
+    ./lib/i18n.ts [Client Component Browser]
+    ./components/site/floating-nav.tsx [Client Component Browser]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./lib/i18n.ts [Client Component SSR]
+    ./components/site/floating-nav.tsx [Client Component SSR]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+
+⨯ ./lib/i18n.ts:2:1
+You're importing a module that depends on "next/headers". This API is only available in Server Components in the App Router, but you are using it in the Pages Router.
+    Learn more: https://nextjs.org/docs/app/building-your-application/rendering/server-components
+  [90m1 |[0m [36mimport[0m [36mtype[0m { [33mParsedBlock[0m } [36mfrom[0m [32m"@/lib/db"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { headers } [36mfrom[0m [32m"next/headers"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m
+  [90m4 |[0m [36mexport[0m [36mtype[0m [33mLocale[0m = [32m"en"[0m | [32m"zh"[0m;
+  [90m5 |[0m
+
+Ecmascript file had an error
+
+Import traces:
+  Server Component:
+    ./lib/i18n.ts
+    ./components/site/shell.tsx
+    ./app/page.tsx
+
+  Client Component Browser:
+    ./lib/i18n.ts [Client Component Browser]
+    ./components/site/floating-nav.tsx [Client Component Browser]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./lib/i18n.ts [Client Component SSR]
+    ./components/site/floating-nav.tsx [Client Component SSR]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+
+⨯ ./lib/i18n.ts:2:1
+You're importing a module that depends on "next/headers". This API is only available in Server Components in the App Router, but you are using it in the Pages Router.
+    Learn more: https://nextjs.org/docs/app/building-your-application/rendering/server-components
+  [90m1 |[0m [36mimport[0m [36mtype[0m { [33mParsedBlock[0m } [36mfrom[0m [32m"@/lib/db"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { headers } [36mfrom[0m [32m"next/headers"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m
+  [90m4 |[0m [36mexport[0m [36mtype[0m [33mLocale[0m = [32m"en"[0m | [32m"zh"[0m;
+  [90m5 |[0m
+
+Ecmascript file had an error
+
+Import traces:
+  Server Component:
+    ./lib/i18n.ts
+    ./components/site/shell.tsx
+    ./app/page.tsx
+
+  Client Component Browser:
+    ./lib/i18n.ts [Client Component Browser]
+    ./components/site/floating-nav.tsx [Client Component Browser]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./lib/i18n.ts [Client Component SSR]
+    ./components/site/floating-nav.tsx [Client Component SSR]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+
+⨯ ./lib/i18n.ts:2:1
+You're importing a module that depends on "next/headers". This API is only available in Server Components in the App Router, but you are using it in the Pages Router.
+    Learn more: https://nextjs.org/docs/app/building-your-application/rendering/server-components
+  [90m1 |[0m [36mimport[0m [36mtype[0m { [33mParsedBlock[0m } [36mfrom[0m [32m"@/lib/db"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { headers } [36mfrom[0m [32m"next/headers"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m
+  [90m4 |[0m [36mexport[0m [36mtype[0m [33mLocale[0m = [32m"en"[0m | [32m"zh"[0m;
+  [90m5 |[0m
+
+Ecmascript file had an error
+
+Import traces:
+  Server Component:
+    ./lib/i18n.ts
+    ./components/site/shell.tsx
+    ./app/page.tsx
+
+  Client Component Browser:
+    ./lib/i18n.ts [Client Component Browser]
+    ./components/site/floating-nav.tsx [Client Component Browser]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./lib/i18n.ts [Client Component SSR]
+    ./components/site/floating-nav.tsx [Client Component SSR]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+
+⨯ ./lib/i18n.ts:2:1
+You're importing a module that depends on "next/headers". This API is only available in Server Components in the App Router, but you are using it in the Pages Router.
+    Learn more: https://nextjs.org/docs/app/building-your-application/rendering/server-components
+  [90m1 |[0m [36mimport[0m [36mtype[0m { [33mParsedBlock[0m } [36mfrom[0m [32m"@/lib/db"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { headers } [36mfrom[0m [32m"next/headers"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m
+  [90m4 |[0m [36mexport[0m [36mtype[0m [33mLocale[0m = [32m"en"[0m | [32m"zh"[0m;
+  [90m5 |[0m
+
+Ecmascript file had an error
+
+Import traces:
+  Server Component:
+    ./lib/i18n.ts
+    ./components/site/shell.tsx
+    ./app/page.tsx
+
+  Client Component Browser:
+    ./lib/i18n.ts [Client Component Browser]
+    ./components/site/floating-nav.tsx [Client Component Browser]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./lib/i18n.ts [Client Component SSR]
+    ./components/site/floating-nav.tsx [Client Component SSR]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+
+⨯ ./lib/i18n.ts:2:1
+You're importing a module that depends on "next/headers". This API is only available in Server Components in the App Router, but you are using it in the Pages Router.
+    Learn more: https://nextjs.org/docs/app/building-your-application/rendering/server-components
+  [90m1 |[0m [36mimport[0m [36mtype[0m { [33mParsedBlock[0m } [36mfrom[0m [32m"@/lib/db"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { headers } [36mfrom[0m [32m"next/headers"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m
+  [90m4 |[0m [36mexport[0m [36mtype[0m [33mLocale[0m = [32m"en"[0m | [32m"zh"[0m;
+  [90m5 |[0m
+
+Ecmascript file had an error
+
+Import traces:
+  Server Component:
+    ./lib/i18n.ts
+    ./components/site/shell.tsx
+    ./app/page.tsx
+
+  Client Component Browser:
+    ./lib/i18n.ts [Client Component Browser]
+    ./components/site/floating-nav.tsx [Client Component Browser]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./lib/i18n.ts [Client Component SSR]
+    ./components/site/floating-nav.tsx [Client Component SSR]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+
+⨯ ./lib/i18n.ts:2:1
+You're importing a module that depends on "next/headers". This API is only available in Server Components in the App Router, but you are using it in the Pages Router.
+    Learn more: https://nextjs.org/docs/app/building-your-application/rendering/server-components
+  [90m1 |[0m [36mimport[0m [36mtype[0m { [33mParsedBlock[0m } [36mfrom[0m [32m"@/lib/db"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { headers } [36mfrom[0m [32m"next/headers"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m
+  [90m4 |[0m [36mexport[0m [36mtype[0m [33mLocale[0m = [32m"en"[0m | [32m"zh"[0m;
+  [90m5 |[0m
+
+Ecmascript file had an error
+
+Import traces:
+  Server Component:
+    ./lib/i18n.ts
+    ./components/site/shell.tsx
+    ./app/page.tsx
+
+  Client Component Browser:
+    ./lib/i18n.ts [Client Component Browser]
+    ./components/site/floating-nav.tsx [Client Component Browser]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./lib/i18n.ts [Client Component SSR]
+    ./components/site/floating-nav.tsx [Client Component SSR]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+
+⨯ ./lib/i18n.ts:2:1
+You're importing a module that depends on "next/headers". This API is only available in Server Components in the App Router, but you are using it in the Pages Router.
+    Learn more: https://nextjs.org/docs/app/building-your-application/rendering/server-components
+  [90m1 |[0m [36mimport[0m [36mtype[0m { [33mParsedBlock[0m } [36mfrom[0m [32m"@/lib/db"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { headers } [36mfrom[0m [32m"next/headers"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m
+  [90m4 |[0m [36mexport[0m [36mtype[0m [33mLocale[0m = [32m"en"[0m | [32m"zh"[0m;
+  [90m5 |[0m
+
+Ecmascript file had an error
+
+Import traces:
+  Server Component:
+    ./lib/i18n.ts
+    ./components/site/shell.tsx
+    ./app/page.tsx
+
+  Client Component Browser:
+    ./lib/i18n.ts [Client Component Browser]
+    ./components/site/floating-nav.tsx [Client Component Browser]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./lib/i18n.ts [Client Component SSR]
+    ./components/site/floating-nav.tsx [Client Component SSR]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+
+[browser] Uncaught Error: ./lib/i18n.ts:2:1
+You're importing a module that depends on "next/headers". This API is only available in Server Components in the App Router, but you are using it in the Pages Router.
+    Learn more: https://nextjs.org/docs/app/building-your-application/rendering/server-components
+  1 | import type { ParsedBlock } from "@/lib/db";
+> 2 | import { headers } from "next/headers";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | export type Locale = "en" | "zh";
+  5 |
+
+Ecmascript file had an error
+
+Import traces:
+  Server Component:
+    ./lib/i18n.ts
+    ./components/site/shell.tsx
+    ./app/page.tsx
+
+  Client Component Browser:
+    ./lib/i18n.ts [Client Component Browser]
+    ./components/site/floating-nav.tsx [Client Component Browser]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./lib/i18n.ts [Client Component SSR]
+    ./components/site/floating-nav.tsx [Client Component SSR]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+
+    at <unknown> (Error: ./lib/i18n.ts:2:1)
+    at <unknown> (Error: (./lib/i18n.ts:2:1)
+⨯ ./lib/i18n.ts:2:1
+You're importing a module that depends on "next/headers". This API is only available in Server Components in the App Router, but you are using it in the Pages Router.
+    Learn more: https://nextjs.org/docs/app/building-your-application/rendering/server-components
+  [90m1 |[0m [36mimport[0m [36mtype[0m { [33mParsedBlock[0m } [36mfrom[0m [32m"@/lib/db"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { headers } [36mfrom[0m [32m"next/headers"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m
+  [90m4 |[0m [36mexport[0m [36mtype[0m [33mLocale[0m = [32m"en"[0m | [32m"zh"[0m;
+  [90m5 |[0m
+
+Ecmascript file had an error
+
+Import traces:
+  Server Component:
+    ./lib/i18n.ts
+    ./components/site/shell.tsx
+    ./app/page.tsx
+
+  Client Component Browser:
+    ./lib/i18n.ts [Client Component Browser]
+    ./components/site/floating-nav.tsx [Client Component Browser]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./lib/i18n.ts [Client Component SSR]
+    ./components/site/floating-nav.tsx [Client Component SSR]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+
+[browser] ./lib/i18n.ts:2:1
+You're importing a module that depends on "next/headers". This API is only available in Server Components in the App Router, but you are using it in the Pages Router.
+    Learn more: https://nextjs.org/docs/app/building-your-application/rendering/server-components
+  1 | import type { ParsedBlock } from "@/lib/db";
+> 2 | import { headers } from "next/headers";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | export type Locale = "en" | "zh";
+  5 |
+
+Ecmascript file had an error
+
+Import traces:
+  Server Component:
+    ./lib/i18n.ts
+    ./components/site/shell.tsx
+    ./app/page.tsx
+
+  Client Component Browser:
+    ./lib/i18n.ts [Client Component Browser]
+    ./components/site/floating-nav.tsx [Client Component Browser]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./lib/i18n.ts [Client Component SSR]
+    ./components/site/floating-nav.tsx [Client Component SSR]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component] 
+[browser] ./lib/i18n.ts:2:1
+You're importing a module that depends on "next/headers". This API is only available in Server Components in the App Router, but you are using it in the Pages Router.
+    Learn more: https://nextjs.org/docs/app/building-your-application/rendering/server-components
+  1 | import type { ParsedBlock } from "@/lib/db";
+> 2 | import { headers } from "next/headers";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | export type Locale = "en" | "zh";
+  5 |
+
+Ecmascript file had an error
+
+Import traces:
+  Server Component:
+    ./lib/i18n.ts
+    ./components/site/shell.tsx
+    ./app/about/page.tsx
+
+  Client Component Browser:
+    ./lib/i18n.ts [Client Component Browser]
+    ./components/site/floating-nav.tsx [Client Component Browser]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/about/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./lib/i18n.ts [Client Component SSR]
+    ./components/site/floating-nav.tsx [Client Component SSR]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/about/page.tsx [Server Component] 
+[browser] ./lib/i18n.ts:2:1
+You're importing a module that depends on "next/headers". This API is only available in Server Components in the App Router, but you are using it in the Pages Router.
+    Learn more: https://nextjs.org/docs/app/building-your-application/rendering/server-components
+  1 | import type { ParsedBlock } from "@/lib/db";
+> 2 | import { headers } from "next/headers";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | export type Locale = "en" | "zh";
+  5 |
+
+Ecmascript file had an error
+
+Import traces:
+  Server Component:
+    ./lib/i18n.ts
+    ./components/site/shell.tsx
+    ./app/product/page.tsx
+
+  Client Component Browser:
+    ./lib/i18n.ts [Client Component Browser]
+    ./components/site/floating-nav.tsx [Client Component Browser]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/product/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./lib/i18n.ts [Client Component SSR]
+    ./components/site/floating-nav.tsx [Client Component SSR]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/product/page.tsx [Server Component] 
+[browser] ./lib/i18n.ts:2:1
+You're importing a module that depends on "next/headers". This API is only available in Server Components in the App Router, but you are using it in the Pages Router.
+    Learn more: https://nextjs.org/docs/app/building-your-application/rendering/server-components
+  1 | import type { ParsedBlock } from "@/lib/db";
+> 2 | import { headers } from "next/headers";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | export type Locale = "en" | "zh";
+  5 |
+
+Ecmascript file had an error
+
+Import traces:
+  Server Component:
+    ./lib/i18n.ts
+    ./components/site/shell.tsx
+    ./app/pricing/page.tsx
+
+  Client Component Browser:
+    ./lib/i18n.ts [Client Component Browser]
+    ./components/site/floating-nav.tsx [Client Component Browser]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/pricing/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./lib/i18n.ts [Client Component SSR]
+    ./components/site/floating-nav.tsx [Client Component SSR]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/pricing/page.tsx [Server Component] 
+[browser] ./lib/i18n.ts:2:1
+You're importing a module that depends on "next/headers". This API is only available in Server Components in the App Router, but you are using it in the Pages Router.
+    Learn more: https://nextjs.org/docs/app/building-your-application/rendering/server-components
+  1 | import type { ParsedBlock } from "@/lib/db";
+> 2 | import { headers } from "next/headers";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | export type Locale = "en" | "zh";
+  5 |
+
+Ecmascript file had an error
+
+Import traces:
+  Server Component:
+    ./lib/i18n.ts
+    ./components/site/shell.tsx
+    ./app/specifications/page.tsx
+
+  Client Component Browser:
+    ./lib/i18n.ts [Client Component Browser]
+    ./components/site/floating-nav.tsx [Client Component Browser]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/specifications/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./lib/i18n.ts [Client Component SSR]
+    ./components/site/floating-nav.tsx [Client Component SSR]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/specifications/page.tsx [Server Component] 
+[browser] ./lib/i18n.ts:2:1
+You're importing a module that depends on "next/headers". This API is only available in Server Components in the App Router, but you are using it in the Pages Router.
+    Learn more: https://nextjs.org/docs/app/building-your-application/rendering/server-components
+  1 | import type { ParsedBlock } from "@/lib/db";
+> 2 | import { headers } from "next/headers";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | export type Locale = "en" | "zh";
+  5 |
+
+Ecmascript file had an error
+
+Import traces:
+  Server Component:
+    ./lib/i18n.ts
+    ./components/site/shell.tsx
+    ./app/contact/page.tsx
+
+  Client Component Browser:
+    ./lib/i18n.ts [Client Component Browser]
+    ./components/site/floating-nav.tsx [Client Component Browser]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/contact/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./lib/i18n.ts [Client Component SSR]
+    ./components/site/floating-nav.tsx [Client Component SSR]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/contact/page.tsx [Server Component] 
+[browser] ./lib/i18n.ts:2:1
+You're importing a module that depends on "next/headers". This API is only available in Server Components in the App Router, but you are using it in the Pages Router.
+    Learn more: https://nextjs.org/docs/app/building-your-application/rendering/server-components
+  1 | import type { ParsedBlock } from "@/lib/db";
+> 2 | import { headers } from "next/headers";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | export type Locale = "en" | "zh";
+  5 |
+
+Ecmascript file had an error
+
+Import traces:
+  Server Component:
+    ./lib/i18n.ts
+    ./components/site/shell.tsx
+    ./app/page.tsx
+
+  Client Component Browser:
+    ./lib/i18n.ts [Client Component Browser]
+    ./components/site/floating-nav.tsx [Client Component Browser]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./lib/i18n.ts [Client Component SSR]
+    ./components/site/floating-nav.tsx [Client Component SSR]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component] 
+[browser] ./lib/i18n.ts:2:1
+You're importing a module that depends on "next/headers". This API is only available in Server Components in the App Router, but you are using it in the Pages Router.
+    Learn more: https://nextjs.org/docs/app/building-your-application/rendering/server-components
+  1 | import type { ParsedBlock } from "@/lib/db";
+> 2 | import { headers } from "next/headers";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | export type Locale = "en" | "zh";
+  5 |
+
+Ecmascript file had an error
+
+Import traces:
+  Server Component:
+    ./lib/i18n.ts
+    ./components/site/shell.tsx
+    ./app/page.tsx
+
+  Client Component Browser:
+    ./lib/i18n.ts [Client Component Browser]
+    ./components/site/floating-nav.tsx [Client Component Browser]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./lib/i18n.ts [Client Component SSR]
+    ./components/site/floating-nav.tsx [Client Component SSR]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component] 
+[browser] Uncaught Error: ./lib/i18n.ts:2:1
+You're importing a module that depends on "next/headers". This API is only available in Server Components in the App Router, but you are using it in the Pages Router.
+    Learn more: https://nextjs.org/docs/app/building-your-application/rendering/server-components
+  1 | import type { ParsedBlock } from "@/lib/db";
+> 2 | import { headers } from "next/headers";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | export type Locale = "en" | "zh";
+  5 |
+
+Ecmascript file had an error
+
+Import traces:
+  Server Component:
+    ./lib/i18n.ts
+    ./components/site/shell.tsx
+    ./app/page.tsx
+
+  Client Component Browser:
+    ./lib/i18n.ts [Client Component Browser]
+    ./components/site/floating-nav.tsx [Client Component Browser]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./lib/i18n.ts [Client Component SSR]
+    ./components/site/floating-nav.tsx [Client Component SSR]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+
+    at <unknown> (Error: ./lib/i18n.ts:2:1)
+    at <unknown> (Error: (./lib/i18n.ts:2:1)
+[browser] ./lib/i18n.ts:2:1
+You're importing a module that depends on "next/headers". This API is only available in Server Components in the App Router, but you are using it in the Pages Router.
+    Learn more: https://nextjs.org/docs/app/building-your-application/rendering/server-components
+  1 | import type { ParsedBlock } from "@/lib/db";
+> 2 | import { headers } from "next/headers";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | export type Locale = "en" | "zh";
+  5 |
+
+Ecmascript file had an error
+
+Import traces:
+  Server Component:
+    ./lib/i18n.ts
+    ./components/site/shell.tsx
+    ./app/page.tsx
+
+  Client Component Browser:
+    ./lib/i18n.ts [Client Component Browser]
+    ./components/site/floating-nav.tsx [Client Component Browser]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./lib/i18n.ts [Client Component SSR]
+    ./components/site/floating-nav.tsx [Client Component SSR]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component] 
+[browser] ./lib/i18n.ts:2:1
+You're importing a module that depends on "next/headers". This API is only available in Server Components in the App Router, but you are using it in the Pages Router.
+    Learn more: https://nextjs.org/docs/app/building-your-application/rendering/server-components
+  1 | import type { ParsedBlock } from "@/lib/db";
+> 2 | import { headers } from "next/headers";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | export type Locale = "en" | "zh";
+  5 |
+
+Ecmascript file had an error
+
+Import traces:
+  Server Component:
+    ./lib/i18n.ts
+    ./components/site/shell.tsx
+    ./app/about/page.tsx
+
+  Client Component Browser:
+    ./lib/i18n.ts [Client Component Browser]
+    ./components/site/floating-nav.tsx [Client Component Browser]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/about/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./lib/i18n.ts [Client Component SSR]
+    ./components/site/floating-nav.tsx [Client Component SSR]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/about/page.tsx [Server Component] 
+[browser] ./lib/i18n.ts:2:1
+You're importing a module that depends on "next/headers". This API is only available in Server Components in the App Router, but you are using it in the Pages Router.
+    Learn more: https://nextjs.org/docs/app/building-your-application/rendering/server-components
+  1 | import type { ParsedBlock } from "@/lib/db";
+> 2 | import { headers } from "next/headers";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | export type Locale = "en" | "zh";
+  5 |
+
+Ecmascript file had an error
+
+Import traces:
+  Server Component:
+    ./lib/i18n.ts
+    ./components/site/shell.tsx
+    ./app/product/page.tsx
+
+  Client Component Browser:
+    ./lib/i18n.ts [Client Component Browser]
+    ./components/site/floating-nav.tsx [Client Component Browser]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/product/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./lib/i18n.ts [Client Component SSR]
+    ./components/site/floating-nav.tsx [Client Component SSR]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/product/page.tsx [Server Component] 
+[browser] ./lib/i18n.ts:2:1
+You're importing a module that depends on "next/headers". This API is only available in Server Components in the App Router, but you are using it in the Pages Router.
+    Learn more: https://nextjs.org/docs/app/building-your-application/rendering/server-components
+  1 | import type { ParsedBlock } from "@/lib/db";
+> 2 | import { headers } from "next/headers";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | export type Locale = "en" | "zh";
+  5 |
+
+Ecmascript file had an error
+
+Import traces:
+  Server Component:
+    ./lib/i18n.ts
+    ./components/site/shell.tsx
+    ./app/pricing/page.tsx
+
+  Client Component Browser:
+    ./lib/i18n.ts [Client Component Browser]
+    ./components/site/floating-nav.tsx [Client Component Browser]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/pricing/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./lib/i18n.ts [Client Component SSR]
+    ./components/site/floating-nav.tsx [Client Component SSR]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/pricing/page.tsx [Server Component] 
+[browser] ./lib/i18n.ts:2:1
+You're importing a module that depends on "next/headers". This API is only available in Server Components in the App Router, but you are using it in the Pages Router.
+    Learn more: https://nextjs.org/docs/app/building-your-application/rendering/server-components
+  1 | import type { ParsedBlock } from "@/lib/db";
+> 2 | import { headers } from "next/headers";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | export type Locale = "en" | "zh";
+  5 |
+
+Ecmascript file had an error
+
+Import traces:
+  Server Component:
+    ./lib/i18n.ts
+    ./components/site/shell.tsx
+    ./app/specifications/page.tsx
+
+  Client Component Browser:
+    ./lib/i18n.ts [Client Component Browser]
+    ./components/site/floating-nav.tsx [Client Component Browser]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/specifications/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./lib/i18n.ts [Client Component SSR]
+    ./components/site/floating-nav.tsx [Client Component SSR]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/specifications/page.tsx [Server Component] 
+[browser] ./lib/i18n.ts:2:1
+You're importing a module that depends on "next/headers". This API is only available in Server Components in the App Router, but you are using it in the Pages Router.
+    Learn more: https://nextjs.org/docs/app/building-your-application/rendering/server-components
+  1 | import type { ParsedBlock } from "@/lib/db";
+> 2 | import { headers } from "next/headers";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | export type Locale = "en" | "zh";
+  5 |
+
+Ecmascript file had an error
+
+Import traces:
+  Server Component:
+    ./lib/i18n.ts
+    ./components/site/shell.tsx
+    ./app/contact/page.tsx
+
+  Client Component Browser:
+    ./lib/i18n.ts [Client Component Browser]
+    ./components/site/floating-nav.tsx [Client Component Browser]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/contact/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./lib/i18n.ts [Client Component SSR]
+    ./components/site/floating-nav.tsx [Client Component SSR]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/contact/page.tsx [Server Component] 
+[browser] ./lib/i18n.ts:2:1
+You're importing a module that depends on "next/headers". This API is only available in Server Components in the App Router, but you are using it in the Pages Router.
+    Learn more: https://nextjs.org/docs/app/building-your-application/rendering/server-components
+  1 | import type { ParsedBlock } from "@/lib/db";
+> 2 | import { headers } from "next/headers";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | export type Locale = "en" | "zh";
+  5 |
+
+Ecmascript file had an error
+
+Import traces:
+  Server Component:
+    ./lib/i18n.ts
+    ./components/site/shell.tsx
+    ./app/page.tsx
+
+  Client Component Browser:
+    ./lib/i18n.ts [Client Component Browser]
+    ./components/site/floating-nav.tsx [Client Component Browser]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./lib/i18n.ts [Client Component SSR]
+    ./components/site/floating-nav.tsx [Client Component SSR]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component] 
+[browser] ./lib/i18n.ts:2:1
+You're importing a module that depends on "next/headers". This API is only available in Server Components in the App Router, but you are using it in the Pages Router.
+    Learn more: https://nextjs.org/docs/app/building-your-application/rendering/server-components
+  1 | import type { ParsedBlock } from "@/lib/db";
+> 2 | import { headers } from "next/headers";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | export type Locale = "en" | "zh";
+  5 |
+
+Ecmascript file had an error
+
+Import traces:
+  Server Component:
+    ./lib/i18n.ts
+    ./components/site/shell.tsx
+    ./app/page.tsx
+
+  Client Component Browser:
+    ./lib/i18n.ts [Client Component Browser]
+    ./components/site/floating-nav.tsx [Client Component Browser]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./lib/i18n.ts [Client Component SSR]
+    ./components/site/floating-nav.tsx [Client Component SSR]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component] 
+[browser] Uncaught Error: ./lib/i18n.ts:2:1
+You're importing a module that depends on "next/headers". This API is only available in Server Components in the App Router, but you are using it in the Pages Router.
+    Learn more: https://nextjs.org/docs/app/building-your-application/rendering/server-components
+  1 | import type { ParsedBlock } from "@/lib/db";
+> 2 | import { headers } from "next/headers";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | export type Locale = "en" | "zh";
+  5 |
+
+Ecmascript file had an error
+
+Import traces:
+  Server Component:
+    ./lib/i18n.ts
+    ./components/site/shell.tsx
+    ./app/page.tsx
+
+  Client Component Browser:
+    ./lib/i18n.ts [Client Component Browser]
+    ./components/site/floating-nav.tsx [Client Component Browser]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./lib/i18n.ts [Client Component SSR]
+    ./components/site/floating-nav.tsx [Client Component SSR]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+
+    at <unknown> (Error: ./lib/i18n.ts:2:1)
+    at <unknown> (Error: (./lib/i18n.ts:2:1)
+[browser] ./lib/i18n.ts:2:1
+You're importing a module that depends on "next/headers". This API is only available in Server Components in the App Router, but you are using it in the Pages Router.
+    Learn more: https://nextjs.org/docs/app/building-your-application/rendering/server-components
+  1 | import type { ParsedBlock } from "@/lib/db";
+> 2 | import { headers } from "next/headers";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | export type Locale = "en" | "zh";
+  5 |
+
+Ecmascript file had an error
+
+Import traces:
+  Server Component:
+    ./lib/i18n.ts
+    ./components/site/shell.tsx
+    ./app/page.tsx
+
+  Client Component Browser:
+    ./lib/i18n.ts [Client Component Browser]
+    ./components/site/floating-nav.tsx [Client Component Browser]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./lib/i18n.ts [Client Component SSR]
+    ./components/site/floating-nav.tsx [Client Component SSR]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component] 
+[browser] ./lib/i18n.ts:2:1
+You're importing a module that depends on "next/headers". This API is only available in Server Components in the App Router, but you are using it in the Pages Router.
+    Learn more: https://nextjs.org/docs/app/building-your-application/rendering/server-components
+  1 | import type { ParsedBlock } from "@/lib/db";
+> 2 | import { headers } from "next/headers";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | export type Locale = "en" | "zh";
+  5 |
+
+Ecmascript file had an error
+
+Import traces:
+  Server Component:
+    ./lib/i18n.ts
+    ./components/site/shell.tsx
+    ./app/page.tsx
+
+  Client Component Browser:
+    ./lib/i18n.ts [Client Component Browser]
+    ./components/site/floating-nav.tsx [Client Component Browser]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./lib/i18n.ts [Client Component SSR]
+    ./components/site/floating-nav.tsx [Client Component SSR]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component] 
+[browser] Uncaught Error: ./lib/i18n.ts:2:1
+You're importing a module that depends on "next/headers". This API is only available in Server Components in the App Router, but you are using it in the Pages Router.
+    Learn more: https://nextjs.org/docs/app/building-your-application/rendering/server-components
+  1 | import type { ParsedBlock } from "@/lib/db";
+> 2 | import { headers } from "next/headers";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | export type Locale = "en" | "zh";
+  5 |
+
+Ecmascript file had an error
+
+Import traces:
+  Server Component:
+    ./lib/i18n.ts
+    ./components/site/shell.tsx
+    ./app/page.tsx
+
+  Client Component Browser:
+    ./lib/i18n.ts [Client Component Browser]
+    ./components/site/floating-nav.tsx [Client Component Browser]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./lib/i18n.ts [Client Component SSR]
+    ./components/site/floating-nav.tsx [Client Component SSR]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+
+    at <unknown> (Error: ./lib/i18n.ts:2:1)
+    at <unknown> (Error: (./lib/i18n.ts:2:1)
+[browser] ./lib/i18n.ts:2:1
+You're importing a module that depends on "next/headers". This API is only available in Server Components in the App Router, but you are using it in the Pages Router.
+    Learn more: https://nextjs.org/docs/app/building-your-application/rendering/server-components
+  1 | import type { ParsedBlock } from "@/lib/db";
+> 2 | import { headers } from "next/headers";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | export type Locale = "en" | "zh";
+  5 |
+
+Ecmascript file had an error
+
+Import traces:
+  Server Component:
+    ./lib/i18n.ts
+    ./components/site/shell.tsx
+    ./app/page.tsx
+
+  Client Component Browser:
+    ./lib/i18n.ts [Client Component Browser]
+    ./components/site/floating-nav.tsx [Client Component Browser]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./lib/i18n.ts [Client Component SSR]
+    ./components/site/floating-nav.tsx [Client Component SSR]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component] 
+[browser] ./lib/i18n.ts:2:1
+You're importing a module that depends on "next/headers". This API is only available in Server Components in the App Router, but you are using it in the Pages Router.
+    Learn more: https://nextjs.org/docs/app/building-your-application/rendering/server-components
+  1 | import type { ParsedBlock } from "@/lib/db";
+> 2 | import { headers } from "next/headers";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | export type Locale = "en" | "zh";
+  5 |
+
+Ecmascript file had an error
+
+Import traces:
+  Server Component:
+    ./lib/i18n.ts
+    ./components/site/shell.tsx
+    ./app/page.tsx
+
+  Client Component Browser:
+    ./lib/i18n.ts [Client Component Browser]
+    ./components/site/floating-nav.tsx [Client Component Browser]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./lib/i18n.ts [Client Component SSR]
+    ./components/site/floating-nav.tsx [Client Component SSR]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component] 
+[browser] ./lib/i18n.ts:2:1
+You're importing a module that depends on "next/headers". This API is only available in Server Components in the App Router, but you are using it in the Pages Router.
+    Learn more: https://nextjs.org/docs/app/building-your-application/rendering/server-components
+  1 | import type { ParsedBlock } from "@/lib/db";
+> 2 | import { headers } from "next/headers";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | export type Locale = "en" | "zh";
+  5 |
+
+Ecmascript file had an error
+
+Import traces:
+  Server Component:
+    ./lib/i18n.ts
+    ./components/site/shell.tsx
+    ./app/page.tsx
+
+  Client Component Browser:
+    ./lib/i18n.ts [Client Component Browser]
+    ./components/site/floating-nav.tsx [Client Component Browser]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./lib/i18n.ts [Client Component SSR]
+    ./components/site/floating-nav.tsx [Client Component SSR]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component] 
+[browser] ./lib/i18n.ts:2:1
+You're importing a module that depends on "next/headers". This API is only available in Server Components in the App Router, but you are using it in the Pages Router.
+    Learn more: https://nextjs.org/docs/app/building-your-application/rendering/server-components
+  1 | import type { ParsedBlock } from "@/lib/db";
+> 2 | import { headers } from "next/headers";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | export type Locale = "en" | "zh";
+  5 |
+
+Ecmascript file had an error
+
+Import traces:
+  Server Component:
+    ./lib/i18n.ts
+    ./components/site/shell.tsx
+    ./app/page.tsx
+
+  Client Component Browser:
+    ./lib/i18n.ts [Client Component Browser]
+    ./components/site/floating-nav.tsx [Client Component Browser]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./lib/i18n.ts [Client Component SSR]
+    ./components/site/floating-nav.tsx [Client Component SSR]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component] 
+[browser] ./lib/i18n.ts:2:1
+You're importing a module that depends on "next/headers". This API is only available in Server Components in the App Router, but you are using it in the Pages Router.
+    Learn more: https://nextjs.org/docs/app/building-your-application/rendering/server-components
+  1 | import type { ParsedBlock } from "@/lib/db";
+> 2 | import { headers } from "next/headers";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | export type Locale = "en" | "zh";
+  5 |
+
+Ecmascript file had an error
+
+Import traces:
+  Server Component:
+    ./lib/i18n.ts
+    ./components/site/shell.tsx
+    ./app/page.tsx
+
+  Client Component Browser:
+    ./lib/i18n.ts [Client Component Browser]
+    ./components/site/floating-nav.tsx [Client Component Browser]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./lib/i18n.ts [Client Component SSR]
+    ./components/site/floating-nav.tsx [Client Component SSR]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component] 
+[browser] ./lib/i18n.ts:2:1
+You're importing a module that depends on "next/headers". This API is only available in Server Components in the App Router, but you are using it in the Pages Router.
+    Learn more: https://nextjs.org/docs/app/building-your-application/rendering/server-components
+  1 | import type { ParsedBlock } from "@/lib/db";
+> 2 | import { headers } from "next/headers";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | export type Locale = "en" | "zh";
+  5 |
+
+Ecmascript file had an error
+
+Import traces:
+  Server Component:
+    ./lib/i18n.ts
+    ./components/site/shell.tsx
+    ./app/page.tsx
+
+  Client Component Browser:
+    ./lib/i18n.ts [Client Component Browser]
+    ./components/site/floating-nav.tsx [Client Component Browser]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./lib/i18n.ts [Client Component SSR]
+    ./components/site/floating-nav.tsx [Client Component SSR]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component] 
+⨯ ./lib/i18n.ts:2:1
+You're importing a module that depends on "next/headers". This API is only available in Server Components in the App Router, but you are using it in the Pages Router.
+    Learn more: https://nextjs.org/docs/app/building-your-application/rendering/server-components
+  [90m1 |[0m [36mimport[0m [36mtype[0m { [33mParsedBlock[0m } [36mfrom[0m [32m"@/lib/db"[0m;
+[31m[1m>[0m [90m2 |[0m [36mimport[0m { headers } [36mfrom[0m [32m"next/headers"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m3 |[0m
+  [90m4 |[0m [36mexport[0m [36mtype[0m [33mLocale[0m = [32m"en"[0m | [32m"zh"[0m;
+  [90m5 |[0m
+
+Ecmascript file had an error
+
+Import traces:
+  Server Component:
+    ./lib/i18n.ts
+    ./components/site/shell.tsx
+    ./app/page.tsx
+
+  Client Component Browser:
+    ./lib/i18n.ts [Client Component Browser]
+    ./components/site/floating-nav.tsx [Client Component Browser]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./lib/i18n.ts [Client Component SSR]
+    ./components/site/floating-nav.tsx [Client Component SSR]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+
+[browser] ./lib/i18n.ts:2:1
+You're importing a module that depends on "next/headers". This API is only available in Server Components in the App Router, but you are using it in the Pages Router.
+    Learn more: https://nextjs.org/docs/app/building-your-application/rendering/server-components
+  1 | import type { ParsedBlock } from "@/lib/db";
+> 2 | import { headers } from "next/headers";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | export type Locale = "en" | "zh";
+  5 |
+
+Ecmascript file had an error
+
+Import traces:
+  Server Component:
+    ./lib/i18n.ts
+    ./components/site/shell.tsx
+    ./app/page.tsx
+
+  Client Component Browser:
+    ./lib/i18n.ts [Client Component Browser]
+    ./components/site/floating-nav.tsx [Client Component Browser]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./lib/i18n.ts [Client Component SSR]
+    ./components/site/floating-nav.tsx [Client Component SSR]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component] 
+[browser] ./lib/i18n.ts:2:1
+You're importing a module that depends on "next/headers". This API is only available in Server Components in the App Router, but you are using it in the Pages Router.
+    Learn more: https://nextjs.org/docs/app/building-your-application/rendering/server-components
+  1 | import type { ParsedBlock } from "@/lib/db";
+> 2 | import { headers } from "next/headers";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | export type Locale = "en" | "zh";
+  5 |
+
+Ecmascript file had an error
+
+Import traces:
+  Server Component:
+    ./lib/i18n.ts
+    ./components/site/shell.tsx
+    ./app/page.tsx
+
+  Client Component Browser:
+    ./lib/i18n.ts [Client Component Browser]
+    ./components/site/floating-nav.tsx [Client Component Browser]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./lib/i18n.ts [Client Component SSR]
+    ./components/site/floating-nav.tsx [Client Component SSR]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component] 
+[browser] ./lib/i18n.ts:2:1
+You're importing a module that depends on "next/headers". This API is only available in Server Components in the App Router, but you are using it in the Pages Router.
+    Learn more: https://nextjs.org/docs/app/building-your-application/rendering/server-components
+  1 | import type { ParsedBlock } from "@/lib/db";
+> 2 | import { headers } from "next/headers";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | export type Locale = "en" | "zh";
+  5 |
+
+Ecmascript file had an error
+
+Import traces:
+  Server Component:
+    ./lib/i18n.ts
+    ./components/site/shell.tsx
+    ./app/page.tsx
+
+  Client Component Browser:
+    ./lib/i18n.ts [Client Component Browser]
+    ./components/site/floating-nav.tsx [Client Component Browser]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./lib/i18n.ts [Client Component SSR]
+    ./components/site/floating-nav.tsx [Client Component SSR]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component] 
+[browser] ./lib/i18n.ts:2:1
+You're importing a module that depends on "next/headers". This API is only available in Server Components in the App Router, but you are using it in the Pages Router.
+    Learn more: https://nextjs.org/docs/app/building-your-application/rendering/server-components
+  1 | import type { ParsedBlock } from "@/lib/db";
+> 2 | import { headers } from "next/headers";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | export type Locale = "en" | "zh";
+  5 |
+
+Ecmascript file had an error
+
+Import traces:
+  Server Component:
+    ./lib/i18n.ts
+    ./components/site/shell.tsx
+    ./app/page.tsx
+
+  Client Component Browser:
+    ./lib/i18n.ts [Client Component Browser]
+    ./components/site/floating-nav.tsx [Client Component Browser]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./lib/i18n.ts [Client Component SSR]
+    ./components/site/floating-nav.tsx [Client Component SSR]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component] 
+[browser] ./lib/i18n.ts:2:1
+You're importing a module that depends on "next/headers". This API is only available in Server Components in the App Router, but you are using it in the Pages Router.
+    Learn more: https://nextjs.org/docs/app/building-your-application/rendering/server-components
+  1 | import type { ParsedBlock } from "@/lib/db";
+> 2 | import { headers } from "next/headers";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | export type Locale = "en" | "zh";
+  5 |
+
+Ecmascript file had an error
+
+Import traces:
+  Server Component:
+    ./lib/i18n.ts
+    ./components/site/shell.tsx
+    ./app/page.tsx
+
+  Client Component Browser:
+    ./lib/i18n.ts [Client Component Browser]
+    ./components/site/floating-nav.tsx [Client Component Browser]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./lib/i18n.ts [Client Component SSR]
+    ./components/site/floating-nav.tsx [Client Component SSR]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component] 
+[browser] ./lib/i18n.ts:2:1
+You're importing a module that depends on "next/headers". This API is only available in Server Components in the App Router, but you are using it in the Pages Router.
+    Learn more: https://nextjs.org/docs/app/building-your-application/rendering/server-components
+  1 | import type { ParsedBlock } from "@/lib/db";
+> 2 | import { headers } from "next/headers";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | export type Locale = "en" | "zh";
+  5 |
+
+Ecmascript file had an error
+
+Import traces:
+  Server Component:
+    ./lib/i18n.ts
+    ./components/site/shell.tsx
+    ./app/page.tsx
+
+  Client Component Browser:
+    ./lib/i18n.ts [Client Component Browser]
+    ./components/site/floating-nav.tsx [Client Component Browser]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./lib/i18n.ts [Client Component SSR]
+    ./components/site/floating-nav.tsx [Client Component SSR]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component] 
+[browser] ./lib/i18n.ts:2:1
+You're importing a module that depends on "next/headers". This API is only available in Server Components in the App Router, but you are using it in the Pages Router.
+    Learn more: https://nextjs.org/docs/app/building-your-application/rendering/server-components
+  1 | import type { ParsedBlock } from "@/lib/db";
+> 2 | import { headers } from "next/headers";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | export type Locale = "en" | "zh";
+  5 |
+
+Ecmascript file had an error
+
+Import traces:
+  Server Component:
+    ./lib/i18n.ts
+    ./components/site/shell.tsx
+    ./app/page.tsx
+
+  Client Component Browser:
+    ./lib/i18n.ts [Client Component Browser]
+    ./components/site/floating-nav.tsx [Client Component Browser]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./lib/i18n.ts [Client Component SSR]
+    ./components/site/floating-nav.tsx [Client Component SSR]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component] 
+[browser] ./lib/i18n.ts:2:1
+You're importing a module that depends on "next/headers". This API is only available in Server Components in the App Router, but you are using it in the Pages Router.
+    Learn more: https://nextjs.org/docs/app/building-your-application/rendering/server-components
+  1 | import type { ParsedBlock } from "@/lib/db";
+> 2 | import { headers } from "next/headers";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | export type Locale = "en" | "zh";
+  5 |
+
+Ecmascript file had an error
+
+Import traces:
+  Server Component:
+    ./lib/i18n.ts
+    ./components/site/shell.tsx
+    ./app/page.tsx
+
+  Client Component Browser:
+    ./lib/i18n.ts [Client Component Browser]
+    ./components/site/floating-nav.tsx [Client Component Browser]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./lib/i18n.ts [Client Component SSR]
+    ./components/site/floating-nav.tsx [Client Component SSR]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component] 
+[browser] ./lib/i18n.ts:2:1
+You're importing a module that depends on "next/headers". This API is only available in Server Components in the App Router, but you are using it in the Pages Router.
+    Learn more: https://nextjs.org/docs/app/building-your-application/rendering/server-components
+  1 | import type { ParsedBlock } from "@/lib/db";
+> 2 | import { headers } from "next/headers";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | export type Locale = "en" | "zh";
+  5 |
+
+Ecmascript file had an error
+
+Import traces:
+  Server Component:
+    ./lib/i18n.ts
+    ./components/site/shell.tsx
+    ./app/page.tsx
+
+  Client Component Browser:
+    ./lib/i18n.ts [Client Component Browser]
+    ./components/site/floating-nav.tsx [Client Component Browser]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./lib/i18n.ts [Client Component SSR]
+    ./components/site/floating-nav.tsx [Client Component SSR]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component] 
+[browser] ./lib/i18n.ts:2:1
+You're importing a module that depends on "next/headers". This API is only available in Server Components in the App Router, but you are using it in the Pages Router.
+    Learn more: https://nextjs.org/docs/app/building-your-application/rendering/server-components
+  1 | import type { ParsedBlock } from "@/lib/db";
+> 2 | import { headers } from "next/headers";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | export type Locale = "en" | "zh";
+  5 |
+
+Ecmascript file had an error
+
+Import traces:
+  Server Component:
+    ./lib/i18n.ts
+    ./components/site/shell.tsx
+    ./app/page.tsx
+
+  Client Component Browser:
+    ./lib/i18n.ts [Client Component Browser]
+    ./components/site/floating-nav.tsx [Client Component Browser]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./lib/i18n.ts [Client Component SSR]
+    ./components/site/floating-nav.tsx [Client Component SSR]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component] 
+[browser] ./lib/i18n.ts:2:1
+You're importing a module that depends on "next/headers". This API is only available in Server Components in the App Router, but you are using it in the Pages Router.
+    Learn more: https://nextjs.org/docs/app/building-your-application/rendering/server-components
+  1 | import type { ParsedBlock } from "@/lib/db";
+> 2 | import { headers } from "next/headers";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | export type Locale = "en" | "zh";
+  5 |
+
+Ecmascript file had an error
+
+Import traces:
+  Server Component:
+    ./lib/i18n.ts
+    ./components/site/shell.tsx
+    ./app/page.tsx
+
+  Client Component Browser:
+    ./lib/i18n.ts [Client Component Browser]
+    ./components/site/floating-nav.tsx [Client Component Browser]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./lib/i18n.ts [Client Component SSR]
+    ./components/site/floating-nav.tsx [Client Component SSR]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component] 
+[browser] ./lib/i18n.ts:2:1
+You're importing a module that depends on "next/headers". This API is only available in Server Components in the App Router, but you are using it in the Pages Router.
+    Learn more: https://nextjs.org/docs/app/building-your-application/rendering/server-components
+  1 | import type { ParsedBlock } from "@/lib/db";
+> 2 | import { headers } from "next/headers";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | export type Locale = "en" | "zh";
+  5 |
+
+Ecmascript file had an error
+
+Import traces:
+  Server Component:
+    ./lib/i18n.ts
+    ./components/site/shell.tsx
+    ./app/page.tsx
+
+  Client Component Browser:
+    ./lib/i18n.ts [Client Component Browser]
+    ./components/site/floating-nav.tsx [Client Component Browser]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./lib/i18n.ts [Client Component SSR]
+    ./components/site/floating-nav.tsx [Client Component SSR]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component] 
+[browser] ./lib/i18n.ts:2:1
+You're importing a module that depends on "next/headers". This API is only available in Server Components in the App Router, but you are using it in the Pages Router.
+    Learn more: https://nextjs.org/docs/app/building-your-application/rendering/server-components
+  1 | import type { ParsedBlock } from "@/lib/db";
+> 2 | import { headers } from "next/headers";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | export type Locale = "en" | "zh";
+  5 |
+
+Ecmascript file had an error
+
+Import traces:
+  Server Component:
+    ./lib/i18n.ts
+    ./components/site/shell.tsx
+    ./app/page.tsx
+
+  Client Component Browser:
+    ./lib/i18n.ts [Client Component Browser]
+    ./components/site/floating-nav.tsx [Client Component Browser]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./lib/i18n.ts [Client Component SSR]
+    ./components/site/floating-nav.tsx [Client Component SSR]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component] 
+[browser] ./lib/i18n.ts:2:1
+You're importing a module that depends on "next/headers". This API is only available in Server Components in the App Router, but you are using it in the Pages Router.
+    Learn more: https://nextjs.org/docs/app/building-your-application/rendering/server-components
+  1 | import type { ParsedBlock } from "@/lib/db";
+> 2 | import { headers } from "next/headers";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | export type Locale = "en" | "zh";
+  5 |
+
+Ecmascript file had an error
+
+Import traces:
+  Server Component:
+    ./lib/i18n.ts
+    ./components/site/shell.tsx
+    ./app/page.tsx
+
+  Client Component Browser:
+    ./lib/i18n.ts [Client Component Browser]
+    ./components/site/floating-nav.tsx [Client Component Browser]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./lib/i18n.ts [Client Component SSR]
+    ./components/site/floating-nav.tsx [Client Component SSR]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component] 
+[browser] ./lib/i18n.ts:2:1
+You're importing a module that depends on "next/headers". This API is only available in Server Components in the App Router, but you are using it in the Pages Router.
+    Learn more: https://nextjs.org/docs/app/building-your-application/rendering/server-components
+  1 | import type { ParsedBlock } from "@/lib/db";
+> 2 | import { headers } from "next/headers";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | export type Locale = "en" | "zh";
+  5 |
+
+Ecmascript file had an error
+
+Import traces:
+  Server Component:
+    ./lib/i18n.ts
+    ./components/site/shell.tsx
+    ./app/page.tsx
+
+  Client Component Browser:
+    ./lib/i18n.ts [Client Component Browser]
+    ./components/site/floating-nav.tsx [Client Component Browser]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./lib/i18n.ts [Client Component SSR]
+    ./components/site/floating-nav.tsx [Client Component SSR]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component] 
+[browser] ./lib/i18n.ts:2:1
+You're importing a module that depends on "next/headers". This API is only available in Server Components in the App Router, but you are using it in the Pages Router.
+    Learn more: https://nextjs.org/docs/app/building-your-application/rendering/server-components
+  1 | import type { ParsedBlock } from "@/lib/db";
+> 2 | import { headers } from "next/headers";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | export type Locale = "en" | "zh";
+  5 |
+
+Ecmascript file had an error
+
+Import traces:
+  Server Component:
+    ./lib/i18n.ts
+    ./components/site/shell.tsx
+    ./app/page.tsx
+
+  Client Component Browser:
+    ./lib/i18n.ts [Client Component Browser]
+    ./components/site/floating-nav.tsx [Client Component Browser]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./lib/i18n.ts [Client Component SSR]
+    ./components/site/floating-nav.tsx [Client Component SSR]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component] 
+[browser] ./lib/i18n.ts:2:1
+You're importing a module that depends on "next/headers". This API is only available in Server Components in the App Router, but you are using it in the Pages Router.
+    Learn more: https://nextjs.org/docs/app/building-your-application/rendering/server-components
+  1 | import type { ParsedBlock } from "@/lib/db";
+> 2 | import { headers } from "next/headers";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | export type Locale = "en" | "zh";
+  5 |
+
+Ecmascript file had an error
+
+Import traces:
+  Server Component:
+    ./lib/i18n.ts
+    ./components/site/shell.tsx
+    ./app/page.tsx
+
+  Client Component Browser:
+    ./lib/i18n.ts [Client Component Browser]
+    ./components/site/floating-nav.tsx [Client Component Browser]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./lib/i18n.ts [Client Component SSR]
+    ./components/site/floating-nav.tsx [Client Component SSR]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component] 
+[browser] ./lib/i18n.ts:2:1
+You're importing a module that depends on "next/headers". This API is only available in Server Components in the App Router, but you are using it in the Pages Router.
+    Learn more: https://nextjs.org/docs/app/building-your-application/rendering/server-components
+  1 | import type { ParsedBlock } from "@/lib/db";
+> 2 | import { headers } from "next/headers";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | export type Locale = "en" | "zh";
+  5 |
+
+Ecmascript file had an error
+
+Import traces:
+  Server Component:
+    ./lib/i18n.ts
+    ./components/site/shell.tsx
+    ./app/page.tsx
+
+  Client Component Browser:
+    ./lib/i18n.ts [Client Component Browser]
+    ./components/site/floating-nav.tsx [Client Component Browser]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./lib/i18n.ts [Client Component SSR]
+    ./components/site/floating-nav.tsx [Client Component SSR]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component] 
+[browser] ./lib/i18n.ts:2:1
+You're importing a module that depends on "next/headers". This API is only available in Server Components in the App Router, but you are using it in the Pages Router.
+    Learn more: https://nextjs.org/docs/app/building-your-application/rendering/server-components
+  1 | import type { ParsedBlock } from "@/lib/db";
+> 2 | import { headers } from "next/headers";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | export type Locale = "en" | "zh";
+  5 |
+
+Ecmascript file had an error
+
+Import traces:
+  Server Component:
+    ./lib/i18n.ts
+    ./components/site/shell.tsx
+    ./app/page.tsx
+
+  Client Component Browser:
+    ./lib/i18n.ts [Client Component Browser]
+    ./components/site/floating-nav.tsx [Client Component Browser]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./lib/i18n.ts [Client Component SSR]
+    ./components/site/floating-nav.tsx [Client Component SSR]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component] 
+[browser] ./lib/i18n.ts:2:1
+You're importing a module that depends on "next/headers". This API is only available in Server Components in the App Router, but you are using it in the Pages Router.
+    Learn more: https://nextjs.org/docs/app/building-your-application/rendering/server-components
+  1 | import type { ParsedBlock } from "@/lib/db";
+> 2 | import { headers } from "next/headers";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | export type Locale = "en" | "zh";
+  5 |
+
+Ecmascript file had an error
+
+Import traces:
+  Server Component:
+    ./lib/i18n.ts
+    ./components/site/shell.tsx
+    ./app/page.tsx
+
+  Client Component Browser:
+    ./lib/i18n.ts [Client Component Browser]
+    ./components/site/floating-nav.tsx [Client Component Browser]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./lib/i18n.ts [Client Component SSR]
+    ./components/site/floating-nav.tsx [Client Component SSR]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component] 
+[browser] ./lib/i18n.ts:2:1
+You're importing a module that depends on "next/headers". This API is only available in Server Components in the App Router, but you are using it in the Pages Router.
+    Learn more: https://nextjs.org/docs/app/building-your-application/rendering/server-components
+  1 | import type { ParsedBlock } from "@/lib/db";
+> 2 | import { headers } from "next/headers";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | export type Locale = "en" | "zh";
+  5 |
+
+Ecmascript file had an error
+
+Import traces:
+  Server Component:
+    ./lib/i18n.ts
+    ./components/site/shell.tsx
+    ./app/page.tsx
+
+  Client Component Browser:
+    ./lib/i18n.ts [Client Component Browser]
+    ./components/site/floating-nav.tsx [Client Component Browser]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./lib/i18n.ts [Client Component SSR]
+    ./components/site/floating-nav.tsx [Client Component SSR]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component] 
+[browser] ./lib/i18n.ts:2:1
+You're importing a module that depends on "next/headers". This API is only available in Server Components in the App Router, but you are using it in the Pages Router.
+    Learn more: https://nextjs.org/docs/app/building-your-application/rendering/server-components
+  1 | import type { ParsedBlock } from "@/lib/db";
+> 2 | import { headers } from "next/headers";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | export type Locale = "en" | "zh";
+  5 |
+
+Ecmascript file had an error
+
+Import traces:
+  Server Component:
+    ./lib/i18n.ts
+    ./components/site/shell.tsx
+    ./app/page.tsx
+
+  Client Component Browser:
+    ./lib/i18n.ts [Client Component Browser]
+    ./components/site/floating-nav.tsx [Client Component Browser]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./lib/i18n.ts [Client Component SSR]
+    ./components/site/floating-nav.tsx [Client Component SSR]
+    ./components/site/floating-nav.tsx [Server Component]
+    ./components/site/header.tsx [Server Component]
+    ./components/site/shell.tsx [Server Component]
+    ./app/page.tsx [Server Component] 
+[browser] Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+[browser] Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+[browser] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <HotReload globalError={[...]} webSocket={WebSocket} staticIndicatorState={{pathname:null, ...}}>
+      <AppDevOverlayErrorBoundary globalError={[...]}>
+        <ReplaySsrOnlyErrors>
+        <DevRootHTTPAccessFallbackBoundary>
+          <HTTPAccessFallbackBoundary notFound={<NotAllowedRootHTTPFallbackError>}>
+            <HTTPAccessFallbackErrorBoundary pathname="/" notFound={<NotAllowedRootHTTPFallbackError>} ...>
+              <RedirectBoundary>
+                <RedirectErrorBoundary router={{...}}>
+                  <Head>
+                  <__next_root_layout_boundary__>
+                    <SegmentViewNode type="layout" pagePath="layout.tsx">
+                      <SegmentTrieNode>
+                      <link>
+                      <script>
+                      <script>
+                      <RootLayout>
+                        <html lang="en" suppressHydrationWarning={true}>
+                          <body
+-                           huiyi-version="2.2.0"
+-                           huiyi-id="ipajboopjibkhjjcigabebobijalonog"
+-                           huiyi-oem="default"
+                          >
+                  ...
+ 
+[browser] Detected `scroll-behavior: smooth` on the `<html>` element. To disable smooth scrolling during route transitions, add `data-scroll-behavior="smooth"` to your <html> element. Learn more: https://nextjs.org/docs/messages/missing-data-scroll-behavior
+[browser] A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <HotReload globalError={[...]} webSocket={WebSocket} staticIndicatorState={{pathname:null, ...}}>
+      <AppDevOverlayErrorBoundary globalError={[...]}>
+        <ReplaySsrOnlyErrors>
+        <DevRootHTTPAccessFallbackBoundary>
+          <HTTPAccessFallbackBoundary notFound={<NotAllowedRootHTTPFallbackError>}>
+            <HTTPAccessFallbackErrorBoundary pathname="/" notFound={<NotAllowedRootHTTPFallbackError>} ...>
+              <RedirectBoundary>
+                <RedirectErrorBoundary router={{...}}>
+                  <Head>
+                  <__next_root_layout_boundary__>
+                    <SegmentViewNode type="layout" pagePath="layout.tsx">
+                      <SegmentTrieNode>
+                      <link>
+                      <script>
+                      <script>
+                      <RootLayout>
+                        <html lang="zh-CN" suppressHydrationWarning={true}>
+                          <body
+-                           huiyi-version="2.2.0"
+-                           huiyi-id="ipajboopjibkhjjcigabebobijalonog"
+-                           huiyi-oem="default"
+                          >
+                  ...
+ 
