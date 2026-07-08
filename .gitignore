@@ -1,6 +1,9 @@
 node_modules/
 .next/
 .next-server.pid
+.next-server.*.log
+data/site.db-shm
+data/site.db-wal
 tsconfig.tsbuildinfo
 npm-debug.log*
 yarn-debug.log*

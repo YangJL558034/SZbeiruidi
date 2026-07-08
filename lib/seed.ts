@@ -1,4 +1,5 @@
 import { hashSync } from "bcryptjs";
+import { socialPlatforms } from "@/lib/social-links";
 
 export const adminSeed = {
   email: "admin@example.com",
@@ -36,9 +37,7 @@ export const settingsSeed = {
       { label: "Terms of Service", href: "#" },
       { label: "Privacy Policy", href: "#" },
     ],
-    socials: [
-      { label: "@Shadcnblocks.com", href: "https://www.shadcnblocks.com" },
-    ],
+    socials: socialPlatforms,
   },
 };
 

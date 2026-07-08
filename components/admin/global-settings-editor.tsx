@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { normalizeSocialLinks, socialPlatforms, type SocialLink } from "@/lib/social-links";
 
 type LinkItem = {
   label: string;
@@ -25,7 +26,7 @@ type SiteSettings = {
     copyright: string;
     company: LinkItem[];
     legal: LinkItem[];
-    socials: LinkItem[];
+    socials: SocialLink[];
   };
 };
 
@@ -40,7 +41,7 @@ const fallbackSettings: SiteSettings = {
     copyright: "",
     company: [],
     legal: [],
-    socials: [],
+    socials: socialPlatforms,
   },
 };
 
@@ -80,13 +81,22 @@ function normalizeSettings(value: unknown): SiteSettings {
       copyright: String(footer.copyright ?? ""),
       company: Array.isArray(footer.company) ? footer.company.map(linkItem) : [],
       legal: Array.isArray(footer.legal) ? footer.legal.map(linkItem) : [],
-      socials: Array.isArray(footer.socials) ? footer.socials.map(linkItem) : [],
+      socials: normalizeSocialLinks(footer.socials),
     },
   };
 }
 
 function emptyLink(): LinkItem {
   return { label: "新链接", href: "/" };
+}
+
+function socialEditorMark(platform: SocialLink["platform"]) {
+  if (platform === "facebook") return "f";
+  if (platform === "tiktok") return "♪";
+  if (platform === "douyin") return "抖";
+  if (platform === "youtube") return "▶";
+  if (platform === "x") return "X";
+  return "W";
 }
 
 function TextField({
@@ -127,7 +137,7 @@ export function GlobalSettingsEditor({ name, initialValue }: { name: string; ini
     setSettings((current) => ({ ...current, footer: { ...current.footer, [key]: value } }));
   }
 
-  function updateLinkList(section: "company" | "legal" | "socials", index: number, key: keyof LinkItem, value: string) {
+  function updateLinkList(section: "company" | "legal", index: number, key: keyof LinkItem, value: string) {
     setSettings((current) => {
       const list = [...current.footer[section]];
       list[index] = { ...list[index], [key]: value };
@@ -135,14 +145,14 @@ export function GlobalSettingsEditor({ name, initialValue }: { name: string; ini
     });
   }
 
-  function addLink(section: "company" | "legal" | "socials") {
+  function addLink(section: "company" | "legal") {
     setSettings((current) => ({
       ...current,
       footer: { ...current.footer, [section]: [...current.footer[section], emptyLink()] },
     }));
   }
 
-  function removeLink(section: "company" | "legal" | "socials", index: number) {
+  function removeLink(section: "company" | "legal", index: number) {
     setSettings((current) => ({
       ...current,
       footer: {
@@ -152,7 +162,15 @@ export function GlobalSettingsEditor({ name, initialValue }: { name: string; ini
     }));
   }
 
-  function renderLinkList(title: string, section: "company" | "legal" | "socials", help: string) {
+  function updateSocialHref(index: number, href: string) {
+    setSettings((current) => {
+      const socials = normalizeSocialLinks(current.footer.socials);
+      socials[index] = { ...socials[index], href };
+      return { ...current, footer: { ...current.footer, socials } };
+    });
+  }
+
+  function renderLinkList(title: string, section: "company" | "legal", help: string) {
     const list = settings.footer[section];
     return (
       <div className="editor-link-list">
@@ -186,6 +204,53 @@ export function GlobalSettingsEditor({ name, initialValue }: { name: string; ini
             </button>
           </div>
         ))}
+      </div>
+    );
+  }
+
+  function renderSocialLinks() {
+    const socials = normalizeSocialLinks(settings.footer.socials);
+    return (
+      <div className="editor-link-list social-link-editor">
+        <div className="editor-section-head compact">
+          <div>
+            <h3>社交图标链接</h3>
+            <p>显示在网站最底部。每个平台只需要填写自己的主页或联系方式链接，留空时前台图标会变淡。</p>
+          </div>
+        </div>
+        <div className="social-editor-grid">
+          {socials.map((item, index) => (
+            <div className="social-editor-item" key={item.platform}>
+              <div className="social-editor-platform">
+                <span className={`social-editor-icon social-editor-icon-${item.platform}`}>
+                  {socialEditorMark(item.platform)}
+                </span>
+                <strong>{item.label}</strong>
+              </div>
+              <input type="hidden" name={`setting:footer.socials.${index}.platform`} value={item.platform} />
+              <input type="hidden" name={`setting:footer.socials.${index}.label`} value={item.label} />
+              <TextField
+                label={`${item.label} 链接`}
+                name={`setting:footer.socials.${index}.href`}
+                value={item.href}
+                onChange={(value) => updateSocialHref(index, value)}
+                help={
+                  item.platform === "whatsapp"
+                    ? "例如 https://wa.me/手机号"
+                    : item.platform === "douyin"
+                      ? "例如 https://www.douyin.com/user/..."
+                      : item.platform === "tiktok"
+                        ? "例如 https://www.tiktok.com/@账号"
+                        : item.platform === "youtube"
+                          ? "例如 https://www.youtube.com/@账号"
+                          : item.platform === "x"
+                            ? "例如 https://x.com/账号"
+                            : "例如 https://www.facebook.com/账号"
+                }
+              />
+            </div>
+          ))}
+        </div>
       </div>
     );
   }
@@ -295,7 +360,7 @@ export function GlobalSettingsEditor({ name, initialValue }: { name: string; ini
       <section className="editor-section-card footer-links-editor">
         {renderLinkList("公司链接", "company", "显示在页脚 Company 区域。")}
         {renderLinkList("法律链接", "legal", "显示在页脚 Legal 区域。")}
-        {renderLinkList("社交链接", "socials", "显示在页脚社交链接区域。")}
+        {renderSocialLinks()}
       </section>
     </div>
   );

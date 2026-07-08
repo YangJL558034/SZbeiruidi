@@ -1732,17 +1732,133 @@ body.dark .spec-table h2 {
 .socials {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 12px;
   font-size: 16px;
+  overflow: visible;
 }
 
 .socials svg {
-  width: 24px;
-  height: 24px;
+  width: 18px;
+  height: 18px;
 }
 
-.socials a:first-child {
-  opacity: 0.85;
+.social-link {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  color: #ffffff;
+  display: inline-flex;
+  height: 38px;
+  justify-content: center;
+  position: relative;
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    opacity 180ms ease,
+    transform 180ms ease;
+  width: 38px;
+}
+
+.social-link::after {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 999px;
+  bottom: calc(100% + 12px);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.22);
+  color: #111417;
+  content: attr(data-label);
+  font-size: 12px;
+  font-weight: 800;
+  left: 50%;
+  line-height: 1;
+  opacity: 0;
+  padding: 9px 11px;
+  pointer-events: none;
+  position: absolute;
+  transform: translate(-50%, 8px) scale(0.88);
+  transition:
+    opacity 180ms ease,
+    transform 220ms cubic-bezier(0.2, 0.9, 0.2, 1.25);
+  white-space: nowrap;
+}
+
+.social-link::before {
+  background: #ffffff;
+  bottom: calc(100% + 7px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.16);
+  content: "";
+  height: 8px;
+  left: 50%;
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+  transform: translate(-50%, 8px) rotate(45deg) scale(0.8);
+  transition:
+    opacity 180ms ease,
+    transform 220ms cubic-bezier(0.2, 0.9, 0.2, 1.25);
+  width: 8px;
+}
+
+.social-link:hover,
+.social-link:focus-visible {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #111417;
+  opacity: 1;
+  outline: none;
+  transform: translateY(-8px) scale(1.24);
+}
+
+.social-link:hover::after,
+.social-link:focus-visible::after,
+.social-link:hover::before,
+.social-link:focus-visible::before {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+
+.social-link:hover::before,
+.social-link:focus-visible::before {
+  transform: translate(-50%, 0) rotate(45deg) scale(1);
+}
+
+.social-link.is-empty {
+  opacity: 0.42;
+}
+
+.social-link.is-empty:hover {
+  opacity: 0.72;
+}
+
+.social-brand-icon,
+.social-brand-icon path {
+  fill: currentColor;
+  stroke: none;
+}
+
+.social-letter-mark {
+  align-items: center;
+  display: inline-flex;
+  font-size: 14px;
+  font-weight: 900;
+  height: 18px;
+  justify-content: center;
+  line-height: 1;
+  width: 18px;
+}
+
+.sr-only {
+  border: 0;
+  clip: rect(0, 0, 0, 0);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
 }
 
 .reveal {
@@ -4406,6 +4522,74 @@ body.dark .spec-table h2 {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
+.social-link-editor {
+  grid-column: 1 / -1;
+}
+
+.social-editor-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.social-editor-item {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+}
+
+.social-editor-platform {
+  align-items: center;
+  display: flex;
+  gap: 10px;
+}
+
+.social-editor-platform strong {
+  color: #0f172a;
+  font-size: 15px;
+}
+
+.social-editor-icon {
+  align-items: center;
+  background: #0f172a;
+  border-radius: 999px;
+  color: #ffffff;
+  display: inline-flex;
+  font-size: 13px;
+  font-weight: 900;
+  height: 32px;
+  justify-content: center;
+  line-height: 1;
+  width: 32px;
+}
+
+.social-editor-icon-facebook {
+  background: #1877f2;
+}
+
+.social-editor-icon-tiktok {
+  background: #111827;
+}
+
+.social-editor-icon-douyin {
+  background: #0f172a;
+}
+
+.social-editor-icon-youtube {
+  background: #ff0033;
+}
+
+.social-editor-icon-x {
+  background: #111111;
+}
+
+.social-editor-icon-whatsapp {
+  background: #22c55e;
+}
+
 .content-page-switcher {
   background: #ffffff;
   border: 1px solid #dbe5f2;
@@ -4763,7 +4947,8 @@ body.dark .spec-table h2 {
 @media (max-width: 1180px) {
   .content-admin-layout,
   .page-seo-grid,
-  .footer-links-editor {
+  .footer-links-editor,
+  .social-editor-grid {
     grid-template-columns: 1fr;
   }
 

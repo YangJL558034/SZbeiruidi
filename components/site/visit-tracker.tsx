@@ -11,6 +11,8 @@ export function VisitTracker() {
       body: JSON.stringify({
         path: `${window.location.pathname}${window.location.search}`,
         referrer: document.referrer,
+        language: navigator.language,
+        timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
       }),
       signal: controller.signal,
       keepalive: true,

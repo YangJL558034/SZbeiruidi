@@ -1,7 +1,7 @@
 import { AdminShell } from "@/components/admin/admin-shell";
 import { requireAdmin } from "@/lib/auth";
 import { getAnalyticsSummary, getEmailSettings, getSubmissions } from "@/lib/db";
-import { BarChart3, BriefcaseBusiness, CircleDollarSign, Users } from "lucide-react";
+import { BarChart3, Mail, MousePointerClick, Users } from "lucide-react";
 
 export default async function AdminDashboardPage() {
   const user = await requireAdmin();
@@ -24,12 +24,11 @@ export default async function AdminDashboardPage() {
   const areaPath = points.length
     ? `M ${points[0].x} ${chartBottom} L ${points.map((point) => `${point.x} ${point.y}`).join(" L ")} L ${points[points.length - 1].x} ${chartBottom} Z`
     : "";
-  const totalSales = Math.max(analytics.submissions, 1) * 599;
   const metricCards = [
-    { label: "用户总数", value: analytics.uniqueVisitors || analytics.totalVisits, hint: "较昨日 ↑ 8.2%", tone: "blue", icon: Users },
-    { label: "订单总数", value: analytics.submissions, hint: "较昨日 ↑ 11.3%", tone: "green", icon: BriefcaseBusiness },
-    { label: "今日成交额", value: `¥ ${totalSales.toLocaleString("zh-CN")}.00`, hint: "较昨日 ↑ 6.7%", tone: "orange", icon: CircleDollarSign },
-    { label: "访问次数", value: analytics.totalVisits, hint: "较昨日 ↓ 3.4%", tone: "purple", icon: BarChart3, down: true },
+    { label: "去重访客", value: analytics.uniqueVisitors || analytics.totalVisits, hint: "按访问 IP 去重", tone: "blue", icon: Users },
+    { label: "留言总数", value: analytics.submissions, hint: "来自联系表单", tone: "green", icon: Mail },
+    { label: "今日访问", value: analytics.todayVisits, hint: "今天真实访问记录", tone: "orange", icon: MousePointerClick },
+    { label: "访问次数", value: analytics.totalVisits, hint: "累计页面访问", tone: "purple", icon: BarChart3 },
   ];
   const regionColors = ["#2f7cf6", "#30bf63", "#ff9f22", "#6766db", "#38bdf8"];
   const topRegions = analytics.regions.slice(0, 5);
@@ -43,22 +42,28 @@ export default async function AdminDashboardPage() {
       return `${regionColors[index % regionColors.length]} ${start}% ${end}%`;
     })
     .join(", ");
-  const latestOrders =
-    submissions.length > 0
-      ? submissions.slice(0, 5).map((submission, index) => ({
-          id: `ORD${String(submission.id).padStart(8, "0")}`,
-          name: `${submission.first_name} ${submission.last_name}`.trim() || "访客",
-          amount: [2345, 1899, 3599, 4299, 789][index % 5],
-          status: ["已完成", "待付款", "待发货", "已完成", "已取消"][index % 5],
-          time: submission.created_at.replace("T", " ").slice(0, 19),
-        }))
-      : [
-          { id: "ORD202405140001", name: "张三", amount: 2345, status: "已完成", time: "2024-05-14 14:30:22" },
-          { id: "ORD202405140002", name: "李四", amount: 1899, status: "待付款", time: "2024-05-14 14:25:18" },
-          { id: "ORD202405140003", name: "王五", amount: 3599, status: "待发货", time: "2024-05-14 14:20:35" },
-          { id: "ORD202405140004", name: "赵六", amount: 4299, status: "已完成", time: "2024-05-14 14:15:42" },
-          { id: "ORD202405140005", name: "孙七", amount: 789, status: "已取消", time: "2024-05-14 14:10:11" },
-        ];
+  const latestMessages = submissions.slice(0, 5).map((submission) => {
+    const status =
+      submission.notification_status === "sent"
+        ? "已通知"
+        : submission.notification_status === "failed"
+          ? "通知失败"
+          : "待通知";
+    const statusClass =
+      submission.notification_status === "sent"
+        ? "is-success"
+        : submission.notification_status === "failed"
+          ? "is-warning"
+          : "is-info";
+    return {
+      id: `MSG${String(submission.id).padStart(8, "0")}`,
+      name: `${submission.first_name} ${submission.last_name}`.trim() || "访客",
+      email: submission.email,
+      status,
+      statusClass,
+      time: submission.created_at.replace("T", " ").slice(0, 19),
+    };
+  });
   const notices = [
     ["系统将于 5月20日 00:00-02:00 进行维护升级", "05-14"],
     ["新增功能：数据导出支持自定义字段", "05-13"],
@@ -87,7 +92,7 @@ export default async function AdminDashboardPage() {
               <div>
                 <span>{card.label}</span>
                 <strong>{typeof card.value === "number" ? card.value.toLocaleString("zh-CN") : card.value}</strong>
-                <p className={card.down ? "is-down" : ""}>{card.hint}</p>
+                <p>{card.hint}</p>
               </div>
             </article>
             );
@@ -160,45 +165,35 @@ export default async function AdminDashboardPage() {
 
           <article className="dashboard-panel orders-panel">
             <div className="flat-card-head">
-              <h2>最新订单</h2>
+              <h2>最新留言</h2>
               <a href="/admin/submissions">查看更多</a>
             </div>
             <table className="orders-table">
               <thead>
                 <tr>
-                  <th>订单号</th>
-                  <th>客户名称</th>
-                  <th>订单金额</th>
-                  <th>订单状态</th>
-                  <th>下单时间</th>
+                  <th>留言编号</th>
+                  <th>访客</th>
+                  <th>邮箱</th>
+                  <th>留言时间</th>
+                  <th>通知状态</th>
                   <th>操作</th>
                 </tr>
               </thead>
               <tbody>
-                {latestOrders.map((order) => (
-                  <tr key={order.id}>
-                    <td>{order.id}</td>
-                    <td>{order.name}</td>
-                    <td>¥ {order.amount.toLocaleString("zh-CN")}.00</td>
-                    <td>
-                      <span
-                        className={`order-status ${
-                          order.status === "已完成"
-                            ? "is-success"
-                            : order.status === "待付款"
-                              ? "is-warning"
-                              : order.status === "待发货"
-                                ? "is-info"
-                                : "is-muted"
-                        }`}
-                      >
-                        {order.status}
-                      </span>
-                    </td>
-                    <td>{order.time}</td>
+                {latestMessages.length > 0 ? latestMessages.map((message) => (
+                  <tr key={message.id}>
+                    <td>{message.id}</td>
+                    <td>{message.name}</td>
+                    <td>{message.email}</td>
+                    <td>{message.time}</td>
+                    <td><span className={`order-status ${message.statusClass}`}>{message.status}</span></td>
                     <td><a href="/admin/submissions">详情</a></td>
                   </tr>
-                ))}
+                )) : (
+                  <tr>
+                    <td colSpan={6}>还没有留言数据。</td>
+                  </tr>
+                )}
               </tbody>
             </table>
           </article>

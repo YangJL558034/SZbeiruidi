@@ -212,40 +212,6 @@ function seed() {
     insertBlock.run(block.pageSlug, block.type, block.label, block.sortOrder, JSON.stringify(block.data, null, 2));
   }
 
-  const visitorCount = db.prepare("SELECT COUNT(*) as count FROM visitor_events").get() as { count: number };
-  if (visitorCount.count === 0) {
-    const sampleRegions = [
-      { country: "美国", region: "California", city: "San Francisco" },
-      { country: "中国", region: "广东", city: "深圳" },
-      { country: "中国", region: "上海", city: "上海" },
-      { country: "日本", region: "Tokyo", city: "Tokyo" },
-      { country: "德国", region: "Berlin", city: "Berlin" },
-      { country: "英国", region: "London", city: "London" },
-    ];
-    const samplePaths = ["/", "/product", "/specifications", "/about", "/pricing", "/contact"];
-    const insertVisit = db.prepare(
-      `INSERT INTO visitor_events (path, referrer, user_agent, country, region, city, ip_hash, created_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
-    );
-
-    for (let dayOffset = 13; dayOffset >= 0; dayOffset -= 1) {
-      const visits = 18 + ((13 - dayOffset) % 5) * 7 + (dayOffset % 3) * 3;
-      for (let index = 0; index < visits; index += 1) {
-        const region = sampleRegions[(index + dayOffset) % sampleRegions.length];
-        const visitDate = new Date(Date.now() - dayOffset * 24 * 60 * 60 * 1000 + index * 37 * 60 * 1000);
-        insertVisit.run(
-          samplePaths[(index + dayOffset) % samplePaths.length],
-          index % 4 === 0 ? "https://google.com" : "",
-          "Seed visitor",
-          region.country,
-          region.region,
-          region.city,
-          createHash("sha256").update(`seed-${dayOffset}-${index}`).digest("hex"),
-          visitDate.toISOString(),
-        );
-      }
-    }
-  }
 }
 
 migrate();
@@ -371,14 +337,19 @@ export function createVisitorEvent(input: VisitorEventInput) {
 }
 
 export function getAnalyticsSummary(): AnalyticsSummary {
-  const totalVisits = (db.prepare("SELECT COUNT(*) as count FROM visitor_events").get() as { count: number }).count;
+  const realVisitWhere = "user_agent != 'Seed visitor'";
+  const totalVisits = (
+    db.prepare(`SELECT COUNT(*) as count FROM visitor_events WHERE ${realVisitWhere}`).get() as { count: number }
+  ).count;
   const todayVisits = (
     db
-      .prepare("SELECT COUNT(*) as count FROM visitor_events WHERE date(created_at) = date('now')")
+      .prepare(`SELECT COUNT(*) as count FROM visitor_events WHERE ${realVisitWhere} AND date(created_at) = date('now')`)
       .get() as { count: number }
   ).count;
   const uniqueVisitors = (
-    db.prepare("SELECT COUNT(DISTINCT ip_hash) as count FROM visitor_events WHERE ip_hash != ''").get() as {
+    db
+      .prepare(`SELECT COUNT(DISTINCT ip_hash) as count FROM visitor_events WHERE ${realVisitWhere} AND ip_hash != ''`)
+      .get() as {
       count: number;
     }
   ).count;
@@ -390,7 +361,7 @@ export function getAnalyticsSummary(): AnalyticsSummary {
     .prepare(
       `SELECT date(created_at) as date, COUNT(*) as count
        FROM visitor_events
-       WHERE datetime(created_at) >= datetime('now', '-13 days')
+       WHERE ${realVisitWhere} AND datetime(created_at) >= datetime('now', '-13 days')
        GROUP BY date(created_at)
        ORDER BY date(created_at) ASC`,
     )
@@ -417,6 +388,7 @@ export function getAnalyticsSummary(): AnalyticsSummary {
          END as label,
          COUNT(*) as count
        FROM visitor_events
+       WHERE ${realVisitWhere}
        GROUP BY label
        ORDER BY count DESC
        LIMIT 8`,
@@ -433,6 +405,7 @@ export function getAnalyticsSummary(): AnalyticsSummary {
     .prepare(
       `SELECT path, COUNT(*) as count
        FROM visitor_events
+       WHERE ${realVisitWhere}
        GROUP BY path
        ORDER BY count DESC
        LIMIT 6`,
